@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khám phá — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    /* Layer 1: Account Theme */
+    [data-account-theme="neutral"] {
+      --acc-primary: #1E293B; --acc-on-primary: #FFFFFF; --acc-secondary: #475569;
+      --acc-container: #F1F5F9; --acc-on-container: #1E293B; --acc-border: #E4E4E7; --acc-surface: #FAF9F7;
+    }
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+
+    /* Layer 2: Displayed Profile Theme */
+    [data-profile-theme="hust"] {
+      --prof-primary: #B91C1C; --prof-on-primary: #FFFFFF; --prof-secondary: #D97706;
+      --prof-container: #FEF2F2; --prof-on-container: #7F1D1D; --prof-border: #FECACA; --prof-surface: #FAF8F6;
+      --prof-radius: 18px; --prof-chip-radius: 9999px;
+    }
+    [data-profile-theme="huce"] {
+      --prof-primary: #1E3A5F; --prof-on-primary: #FFFFFF; --prof-secondary: #18181B;
+      --prof-container: #EDF2F7; --prof-on-container: #0F172A; --prof-border: #CBD5E1; --prof-surface: #F4F6F8;
+      --prof-radius: 8px; --prof-chip-radius: 6px;
+    }
+    [data-profile-theme="neu"] {
+      --prof-primary: #005587; --prof-on-primary: #FFFFFF; --prof-secondary: #111827;
+      --prof-container: #EEF5F9; --prof-on-container: #003D62; --prof-border: #BFD9E8; --prof-surface: #EEF5F9;
+      --prof-radius: 24px; --prof-chip-radius: 9999px;
+    }
+
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, border-radius 220ms ease; }
+    .huce-grid-bg {
+      background-image: linear-gradient(to right, rgba(30, 58, 95, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(30, 58, 95, 0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="neu" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-[var(--acc-surface)] flex flex-col relative pb-24 theme-transition">
+
+    <!-- Shared Mobile Header (Account Theme) -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-[var(--acc-border)] px-4 py-3 flex items-center justify-between theme-transition">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md theme-transition" data-design-text-token="label-md">BKX</span>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface leading-none" data-design-text-token="headline-md">Khám phá</h1>
+          <span id="acc-label" class="text-[11px] font-label text-[var(--acc-primary)]">Tài khoản: NEU</span>
+        </div>
+      </div>
+      <a href="../mobile-connections/MobileConnections.html" aria-label="Tin nhắn, có tin nhắn chưa đọc" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--acc-container)] text-[var(--acc-on-container)] hover:opacity-90 theme-transition">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Tin nhắn chưa đọc" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-like ring-2 ring-surface-container-lowest"></span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 pt-3.5 flex flex-col gap-3.5">
+
+      <!-- Account Theme Preview Strip (Layer 1) -->
+      <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-[var(--acc-border)] theme-transition">
+        <span class="text-[11px] font-label text-on-surface-variant shrink-0">Giao diện của bạn:</span>
+        <div class="flex items-center gap-1" role="group" aria-label="Chọn trường tài khoản">
+          <button type="button" onclick="setAccountTheme('hust')" id="acc-btn-hust" class="px-2.5 py-1 rounded-full text-[11px] font-label bg-surface-container-low text-on-surface-variant">HUST</button>
+          <button type="button" onclick="setAccountTheme('neu')" id="acc-btn-neu" class="px-2.5 py-1 rounded-full text-[11px] font-label bg-neu text-white">NEU</button>
+          <button type="button" onclick="setAccountTheme('huce')" id="acc-btn-huce" class="px-2.5 py-1 rounded-full text-[11px] font-label bg-surface-container-low text-on-surface-variant">HUCE</button>
+        </div>
+      </div>
+
+      <!-- Action Row: Bộ lọc + Bản đồ trường (Account Theme) -->
+      <div class="flex items-center justify-between gap-2">
+        <a href="../mobile-filters/MobileFilters.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[var(--acc-container)] border border-[var(--acc-border)] text-[var(--acc-on-container)] font-label text-label-lg hover:opacity-90 theme-transition">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">Bộ lọc</span>
+        </a>
+        <a href="../mobile-school-map/MobileSchoolMap.html" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-md hover:bg-surface-container-low theme-transition">
+          <span class="material-symbols-outlined text-[18px] text-[var(--acc-primary)]" aria-hidden="true">map</span>
+          <span data-design-text-token="label-md">Bản đồ trường</span>
+        </a>
+      </div>
+
+      <!-- Active Filter Chips (Account Theme) -->
+      <div class="flex flex-wrap items-center gap-2" aria-label="Bộ lọc đang áp dụng">
+        <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1 min-h-[32px] pl-3 pr-2 py-1 rounded-full bg-[var(--acc-container)] border border-[var(--acc-border)] text-[var(--acc-on-container)] font-label text-label-sm theme-transition">
+          <span data-design-text-token="label-sm">HUST · NEU · HUCE</span>
+          <button type="button" aria-label="Xoá bộ lọc trường" class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[var(--acc-on-container)] hover:bg-black/5">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+          </button>
+        </span>
+        <span class="inline-flex items-center gap-1 min-h-[32px] px-3 py-1 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-sm theme-transition">
+          <span data-design-text-token="label-sm">19–24 tuổi</span>
+        </span>
+        <span class="inline-flex items-center gap-1 min-h-[32px] px-3 py-1 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-sm theme-transition">
+          <span data-design-text-token="label-sm">Tìm hiểu trước</span>
+        </span>
+      </div>
+
+      <!-- Demo Switcher for Displayed Profile Theme (Layer 2) + Empty State -->
+      <div class="flex items-center justify-between gap-1.5 p-1 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] theme-transition" role="tablist" aria-label="Xem hồ sơ sinh viên theo trường">
+        <button type="button" onclick="showProfile(0)" id="tab-0" class="flex-1 min-h-[36px] px-2.5 py-1 rounded-full bg-neu text-on-neu font-label text-label-sm transition-colors duration-state-change">NEU</button>
+        <button type="button" onclick="showProfile(1)" id="tab-1" class="flex-1 min-h-[36px] px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change">HUCE</button>
+        <button type="button" onclick="showProfile(2)" id="tab-2" class="flex-1 min-h-[36px] px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change">HUST</button>
+        <button type="button" onclick="showEmptyState()" id="tab-empty" class="flex-1 min-h-[36px] px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change">Trống</button>
+      </div>
+
+      <!-- Profile Card Container (Layer 2: Displayed Profile Theme) -->
+      <article id="profile-card" data-profile-theme="neu" data-component-id="card-action" data-component-type="card" data-component-variant="action" style="border-radius: var(--prof-radius);" class="bg-surface-container-lowest border-2 border-[var(--prof-border)] shadow-md overflow-hidden flex flex-col relative theme-transition">
+        <!-- University Accent Bar -->
+        <div id="uni-accent-bar" class="h-1.5 w-full bg-[var(--prof-primary)] flex items-center justify-end theme-transition">
+          <span id="hust-gold-accent" hidden class="w-16 h-full bg-hust-secondary"></span>
+        </div>
+
+        <!-- Portrait -->
+        <div class="relative aspect-[4/5] w-full bg-[var(--prof-surface)] overflow-hidden theme-transition">
+          <img id="profile-img" src="../../images/portrait_neu_linh.jpg" alt="Ảnh chân dung Khánh Linh" class="w-full h-full object-cover">
+          <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+            <span id="profile-verified" data-component-id="badge-verified" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-verified-container text-on-verified-container font-label text-label-sm shadow-sm">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm">Đã xác minh email trường</span>
+            </span>
+          </div>
+          <!-- NEU soft decorative curve -->
+          <div id="neu-curve-accent" class="absolute -bottom-6 -right-6 w-24 h-24 rounded-full bg-neu/15 pointer-events-none"></div>
+        </div>
+
+        <!-- Profile Summary -->
+        <div id="profile-body" class="p-4 flex flex-col gap-3 relative theme-transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 id="profile-name" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Khánh Linh, 21</h2>
+              <p id="profile-distance" class="font-body text-body-sm text-on-surface-variant mt-0.5 flex items-center gap-1" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">near_me</span>
+                <span>Cách khoảng 850 m</span>
+              </p>
+            </div>
+            <span id="profile-uni-badge" style="border-radius: var(--prof-chip-radius);" class="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-sm shrink-0 theme-transition" data-design-text-token="label-sm">
+              <span id="profile-uni-dot" class="w-2 h-2 rounded-full bg-[var(--prof-primary)]" aria-hidden="true"></span>
+              <span id="profile-uni-text">NEU · ĐH Kinh tế Quốc dân</span>
+            </span>
+          </div>
+
+          <p id="profile-bio" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Học Marketing tại NEU. Thích chụp ảnh film quanh phố cổ, nấu ăn đơn giản và nghe nhạc indie vào buổi tối.
+          </p>
+
+          <!-- Shared Interests (Profile Theme) -->
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sở thích chung</span>
+            <div id="profile-interests" class="flex flex-wrap gap-1.5">
+              <span style="border-radius: var(--prof-chip-radius);" class="px-3 py-1 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-sm">Chụp ảnh</span>
+              <span style="border-radius: var(--prof-chip-radius);" class="px-3 py-1 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-sm">Âm nhạc</span>
+              <span style="border-radius: var(--prof-chip-radius);" class="px-3 py-1 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-sm">Nấu ăn</span>
+            </div>
+          </div>
+
+          <a href="../mobile-full-profile/MobileFullProfile.html" class="inline-flex items-center gap-1 text-[var(--prof-primary)] font-label text-label-md hover:underline self-start pt-1 theme-transition" data-design-text-token="label-md">
+            <span>Xem hồ sơ đầy đủ</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Profile Action Buttons (Profile Theme for Thích) -->
+        <footer class="px-4 py-3.5 bg-[var(--prof-surface)] border-t border-[var(--prof-border)] flex items-center gap-3 theme-transition">
+          <button type="button" onclick="nextProfile('pass')" style="border-radius: var(--prof-chip-radius);" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 bg-surface-container-lowest border border-[var(--prof-border)] text-on-surface font-label text-label-lg hover:bg-surface-container-low theme-transition">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            <span data-design-text-token="label-lg">Bỏ qua</span>
+          </button>
+          <button type="button" onclick="nextProfile('like')" style="border-radius: var(--prof-chip-radius);" data-component-id="button-like" data-component-type="button" data-component-variant="primary" class="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 bg-[var(--prof-primary)] text-[var(--prof-on-primary)] font-label text-label-lg shadow-sm hover:opacity-95 theme-transition">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg">Thích</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Empty Results State (Account Theme) -->
+      <section id="empty-state" hidden class="bg-surface-container-lowest border border-[var(--acc-border)] rounded-xl p-8 text-center flex flex-col items-center gap-4 my-4 theme-transition">
+        <div class="w-14 h-14 rounded-full bg-[var(--acc-container)] flex items-center justify-center text-[var(--acc-primary)]">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Chưa tìm thấy người phù hợp</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Thử mở rộng khoảng cách, độ tuổi hoặc chọn thêm trường trong khu vực Bách–Kinh–Xây nhé.
+          </p>
+        </div>
+        <div class="flex flex-col w-full gap-2.5 pt-2">
+          <a href="../mobile-filters/MobileFilters.html" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg" data-design-text-token="label-lg">Điều chỉnh bộ lọc</a>
+          <button type="button" onclick="showProfile(0)" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Xem lại hồ sơ gợi ý</button>
+        </div>
+      </section>
+
+      <!-- Feedback Toast -->
+      <div id="action-toast" hidden role="status" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-md shadow-md whitespace-nowrap"></div>
+
+    </main>
+
+    <!-- Shared 4-Item Bottom Navigation (Account Theme) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-[var(--acc-border)] px-2 py-1.5 grid grid-cols-4 gap-1 theme-transition">
+      <a href="../mobile-discovery/MobileDiscovery.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] rounded-md bg-[var(--acc-container)] text-[var(--acc-primary)] font-label text-label-sm gap-0.5 theme-transition">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm">Khám phá</span>
+      </a>
+      <a href="../mobile-school-map/MobileSchoolMap.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm">Bản đồ</span>
+      </a>
+      <a href="../mobile-connections/MobileConnections.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        <span data-design-text-token="label-sm">Kết nối</span>
+      </a>
+      <a href="../mobile-full-profile/MobileFullProfile.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm">Hồ sơ</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    const accNames = { hust: 'HUST', neu: 'NEU', huce: 'HUCE' };
+    const accBtnActive = {
+      hust: 'px-2.5 py-1 rounded-full text-[11px] font-label bg-hust text-white',
+      neu: 'px-2.5 py-1 rounded-full text-[11px] font-label bg-neu text-white',
+      huce: 'px-2.5 py-1 rounded-full text-[11px] font-label bg-huce text-white'
+    };
+
+    function setAccountTheme(school) {
+      document.getElementById('app-shell').setAttribute('data-account-theme', school);
+      document.getElementById('acc-label').textContent = 'Tài khoản: ' + accNames[school];
+      ['hust', 'neu', 'huce'].forEach(s => {
+        document.getElementById('acc-btn-' + s).className = (s === school)
+          ? accBtnActive[s]
+          : 'px-2.5 py-1 rounded-full text-[11px] font-label bg-surface-container-low text-on-surface-variant';
+      });
+    }
+
+    const profiles = [
+      {
+        theme: "neu",
+        name: "Khánh Linh, 21",
+        img: "../../images/portrait_neu_linh.jpg",
+        alt: "Ảnh chân dung Khánh Linh",
+        distance: "Cách khoảng 850 m",
+        uniText: "NEU · ĐH Kinh tế Quốc dân",
+        bio: "Học Marketing tại NEU. Thích chụp ảnh film quanh phố cổ, nấu ăn đơn giản và nghe nhạc indie vào buổi tối.",
+        interests: ["Chụp ảnh", "Âm nhạc", "Nấu ăn"]
+      },
+      {
+        theme: "huce",
+        name: "Đức Anh, 22",
+        img: "../../images/portrait_huce_duc.jpg",
+        alt: "Ảnh chân dung Đức Anh",
+        distance: null,
+        uniText: "HUCE · ĐH Xây dựng Hà Nội",
+        bio: "Sinh viên năm 4 Kiến trúc. Mê không gian cà phê tối giản, xem phim tài liệu và đá bóng cùng bạn bè chiều thứ 6.",
+        interests: ["Phim ảnh", "Bóng đá", "Cà phê"]
+      },
+      {
+        theme: "hust",
+        name: "Minh Quân, 21",
+        img: "../../images/portrait_hust_minh.jpg",
+        alt: "Ảnh chân dung Minh Quân",
+        distance: "Cách khoảng 600 m",
+        uniText: "HUST · ĐH Bách khoa Hà Nội",
+        bio: "Sinh viên năm 3 Khoa học máy tính. Cuối tuần hay chạy bộ ở công viên Thống Nhất và tìm quán cà phê yên tĩnh đọc sách.",
+        interests: ["Cà phê", "Công nghệ", "Đọc sách"]
+      }
+    ];
+
+    let currentIdx = 0;
+
+    function resetTabs() {
+      ['tab-0', 'tab-1', 'tab-2', 'tab-empty'].forEach(id => {
+        document.getElementById(id).className = "flex-1 min-h-[36px] px-2.5 py-1 rounded-full text-on-surface-variant font-label text-label-sm transition-colors duration-state-change";
+      });
+    }
+
+    function showProfile(idx) {
+      currentIdx = idx;
+      const p = profiles[idx];
+      const card = document.getElementById('profile-card');
+      card.hidden = false;
+      card.setAttribute('data-profile-theme', p.theme);
+      document.getElementById('empty-state').hidden = true;
+
+      document.getElementById('hust-gold-accent').hidden = (p.theme !== 'hust');
+      document.getElementById('neu-curve-accent').hidden = (p.theme !== 'neu');
+      const bodyEl = document.getElementById('profile-body');
+      bodyEl.classList.toggle('huce-grid-bg', p.theme === 'huce');
+
+      const imgEl = document.getElementById('profile-img');
+      imgEl.src = p.img;
+      imgEl.alt = p.alt;
+      document.getElementById('profile-name').textContent = p.name;
+
+      const distEl = document.getElementById('profile-distance');
+      if (p.distance) {
+        distEl.hidden = false;
+        distEl.querySelector('span:last-child').textContent = p.distance;
+      } else {
+        distEl.hidden = true;
+      }
+
+      document.getElementById('profile-uni-text').textContent = p.uniText;
+      document.getElementById('profile-bio').textContent = p.bio;
+
+      const interestsEl = document.getElementById('profile-interests');
+      interestsEl.innerHTML = p.interests.map(item =>
+        `<span style="border-radius: var(--prof-chip-radius);" class="px-3 py-1 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-sm">${item}</span>`
+      ).join('');
+
+      resetTabs();
+      const activeColors = ['bg-neu text-white', 'bg-huce text-white', 'bg-hust text-white'];
+      document.getElementById('tab-' + idx).className = "flex-1 min-h-[36px] px-2.5 py-1 rounded-full font-label text-label-sm transition-colors duration-state-change " + activeColors[idx];
+    }
+
+    function showEmptyState() {
+      document.getElementById('profile-card').hidden = true;
+      document.getElementById('empty-state').hidden = false;
+      resetTabs();
+      document.getElementById('tab-empty').className = "flex-1 min-h-[36px] px-2.5 py-1 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm transition-colors duration-state-change";
+    }
+
+    function nextProfile(action) {
+      const toast = document.getElementById('action-toast');
+      toast.textContent = action === 'like' ? 'Đã gửi lượt thích' : 'Đã bỏ qua hồ sơ';
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 1600);
+      showProfile((currentIdx + 1) % profiles.length);
+    }
+  </script>
+</body>
+</html>

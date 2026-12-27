@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết nối &amp; Tin nhắn (Desktop) — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="hust" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen flex bg-[var(--acc-surface)] theme-transition">
+
+    <!-- Persistent Left Navigation Sidebar (Account Theme) -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-surface-container-lowest border-r border-[var(--acc-border)] p-5 flex-col justify-between theme-transition">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md">BKX</span>
+          <div>
+            <span class="font-headline text-title-md text-on-surface block leading-tight">BKX Match</span>
+            <span class="font-body text-body-sm text-[var(--acc-primary)] font-medium">Tài khoản: HUST</span>
+          </div>
+        </div>
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1.5">
+          <a href="../desktop-discovery/DesktopDiscovery.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span>Khám phá</span>
+          </a>
+          <a href="../desktop-school-map/DesktopSchoolMap.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+            <span>Bản đồ</span>
+          </a>
+          <a href="../desktop-connections/DesktopConnections.html" aria-current="page" class="flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-md bg-[var(--acc-container)] text-[var(--acc-primary)] font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">chat_bubble</span>
+              <span>Kết nối</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-like text-on-like font-label text-label-sm tabular-nums">2</span>
+          </a>
+          <a href="../desktop-full-profile/DesktopFullProfile.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>Hồ sơ</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface-container-lowest border-b border-[var(--acc-border)] px-4 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3 theme-transition">
+        <h1 class="font-headline text-headline-lg text-on-surface">Kết nối &amp; Tin nhắn</h1>
+        <button type="button" onclick="toggleDEmpty()" class="min-h-10 px-4 py-1.5 rounded-full bg-[var(--acc-container)] border border-[var(--acc-border)] font-label text-label-sm text-[var(--acc-on-container)]">
+          <span id="d-empty-btn-label">Xem trạng thái trống</span>
+        </button>
+      </header>
+
+      <!-- Two-Column Chat Layout -->
+      <main id="d-chat-populated" class="flex-1 max-w-6xl w-full mx-auto px-4 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Column: Matches + Conversation List (5 cols) -->
+        <section class="lg:col-span-5 bg-surface-container-lowest border border-[var(--acc-border)] rounded-xl overflow-hidden flex flex-col min-w-0 theme-transition">
+          <div class="p-4 border-b border-outline-variant">
+            <h2 class="font-headline text-title-md text-on-surface mb-3">Kết nối mới</h2>
+            <div class="flex items-center gap-3 overflow-x-auto">
+              <div class="flex flex-col items-center gap-1 shrink-0">
+                <img src="../../images/portrait_neu_linh.jpg" alt="Khánh Linh" class="w-14 h-14 rounded-full object-cover border-2 border-neu">
+                <span class="font-label text-label-sm text-on-surface">Khánh Linh</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 shrink-0">
+                <img src="../../images/portrait_hust_anh.jpg" alt="Minh Anh" class="w-14 h-14 rounded-full object-cover border-2 border-hust">
+                <span class="font-label text-label-sm text-on-surface">Minh Anh</span>
+              </div>
+              <div class="flex flex-col items-center gap-1 shrink-0">
+                <img src="../../images/portrait_huce_trang.jpg" alt="Thu Trang" class="w-14 h-14 rounded-full object-cover border-2 border-huce">
+                <span class="font-label text-label-sm text-on-surface">Thu Trang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 flex flex-col gap-1.5 flex-1">
+            <h2 class="font-headline text-title-md text-on-surface px-2 py-1">Cuộc trò chuyện</h2>
+            <button type="button" class="w-full text-left p-3 rounded-md bg-[var(--acc-container)] border border-[var(--acc-border)] flex items-center gap-3">
+              <img src="../../images/portrait_neu_linh.jpg" alt="Khánh Linh" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-on-surface truncate">Khánh Linh · NEU</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">14:20</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface truncate">Chiều nay cậu có ghé quán cà phê gần Trần Đại Nghĩa không?</p>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--acc-primary)] shrink-0"></span>
+            </button>
+
+            <button type="button" class="w-full text-left p-3 rounded-md hover:bg-surface-container-low flex items-center gap-3">
+              <img src="../../images/portrait_neu_nam.jpg" alt="Hoàng Nam" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-on-surface truncate">Hoàng Nam · NEU</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Hôm qua</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant truncate">Mình cũng hay chạy bộ ở công viên Thống Nhất sáng thứ 7.</p>
+              </div>
+            </button>
+
+            <button type="button" class="w-full text-left p-3 rounded-md hover:bg-surface-container-low flex items-center gap-3">
+              <img src="../../images/portrait_huce_trang.jpg" alt="Thu Trang" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-headline text-title-md text-on-surface truncate">Thu Trang · HUCE</span>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Thứ 5</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant truncate">Rất vui được làm quen với cậu!</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Column: Active Conversation Thread (7 cols) -->
+        <section class="lg:col-span-7 bg-surface-container-lowest border border-[var(--acc-border)] rounded-xl overflow-hidden flex flex-col justify-between min-h-[600px] min-w-0 theme-transition">
+          <header class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="../../images/portrait_neu_linh.jpg" alt="Khánh Linh" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-headline text-title-md text-on-surface">Khánh Linh, 21</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-neu-container text-on-neu-container font-label text-label-sm">NEU · Kinh tế Quốc dân</span>
+                </div>
+                <span class="font-body text-body-sm text-verified">Đã xác minh email trường</span>
+              </div>
+            </div>
+            <a href="../desktop-full-profile/DesktopFullProfile.html" class="font-label text-label-md text-[var(--acc-primary)] hover:underline">Xem hồ sơ</a>
+          </header>
+
+          <div id="d-chat-thread" class="flex-1 p-5 flex flex-col gap-3 bg-[var(--acc-surface)] overflow-y-auto">
+            <div class="self-center px-3 py-1 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] font-body text-body-sm text-on-surface-variant">Hôm nay</div>
+            <div class="self-start max-w-[72%] p-3.5 rounded-xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant">
+              <p class="font-body text-body-md text-on-surface">Chào cậu! Thấy cậu cũng thích cà phê và chụp ảnh quanh khu Bách–Kinh–Xây.</p>
+              <span class="font-body text-body-sm text-on-surface-variant block mt-1 tabular-nums">14:16</span>
+            </div>
+            <div class="self-end max-w-[72%] p-3.5 rounded-xl rounded-tr-sm bg-[var(--acc-primary)] text-[var(--acc-on-primary)]">
+              <p class="font-body text-body-md">Chào Linh, mình hay ngồi đọc sách ở mấy quán khu Trần Đại Nghĩa lắm!</p>
+              <span class="font-body text-body-sm opacity-80 block mt-1 tabular-nums">14:18</span>
+            </div>
+            <div class="self-start max-w-[72%] p-3.5 rounded-xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant">
+              <p class="font-body text-body-md text-on-surface">Chiều nay cậu có ghé quán cà phê gần Trần Đại Nghĩa không?</p>
+              <span class="font-body text-body-sm text-on-surface-variant block mt-1 tabular-nums">14:20</span>
+            </div>
+          </div>
+
+          <form onsubmit="sendDMsg(event)" class="p-4 border-t border-[var(--acc-border)] bg-surface-container-lowest flex items-center gap-3">
+            <input id="d-chat-input" type="text" placeholder="Nhập tin nhắn gửi Khánh Linh..." class="flex-1 min-h-[44px] px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+            <button type="submit" class="min-h-[44px] px-5 py-2 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg inline-flex items-center gap-1.5 hover:opacity-95">
+              <span>Gửi</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </section>
+
+      </main>
+
+      <!-- Empty State -->
+      <main id="d-chat-empty" hidden class="flex-1 max-w-md mx-auto px-8 py-20 flex flex-col items-center text-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-[var(--acc-container)] flex items-center justify-center text-[var(--acc-primary)]">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">forum</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Chưa có kết nối và cuộc trò chuyện nào</h2>
+        <p class="font-body text-body-md text-on-surface-variant">
+          Khi bạn và một sinh viên khác cùng bấm Thích, hai bạn sẽ xuất hiện ở đây để bắt đầu trò chuyện.
+        </p>
+        <a href="../desktop-discovery/DesktopDiscovery.html" class="min-h-[44px] px-6 py-2.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg inline-flex items-center">Quay lại Khám phá</a>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    let dEmpty = false;
+    function toggleDEmpty() {
+      dEmpty = !dEmpty;
+      document.getElementById('d-chat-populated').hidden = dEmpty;
+      document.getElementById('d-chat-empty').hidden = !dEmpty;
+      document.getElementById('d-empty-btn-label').textContent = dEmpty ? 'Xem cuộc trò chuyện' : 'Xem trạng thái trống';
+    }
+    function sendDMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('d-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const div = document.createElement('div');
+      div.className = 'self-end max-w-[72%] p-3.5 rounded-xl rounded-tr-sm bg-[var(--acc-primary)] text-[var(--acc-on-primary)]';
+      div.innerHTML = `<p class="font-body text-body-md">${val}</p><span class="font-body text-body-sm opacity-80 block mt-1 tabular-nums">Vừa xong</span>`;
+      document.getElementById('d-chat-thread').appendChild(div);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

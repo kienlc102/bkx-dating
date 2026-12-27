@@ -1,0 +1,11 @@
+node_modules/
+dist/
+__pycache__/
+.venv/
+.deps/
+.npm-cache/
+.env
+*.pyc
+*.tsbuildinfo
+test-results/
+.browser-check/

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết nối &amp; Tin nhắn — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="hust" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-[var(--acc-surface)] flex flex-col relative pb-24">
+
+    <!-- VIEW 1: Connections & Conversation List -->
+    <div id="connections-list-view" class="flex-1 flex flex-col">
+      <!-- Shared Mobile Header (Account Theme) -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-[var(--acc-border)] px-4 py-3 flex items-center justify-between theme-transition">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md" data-design-text-token="label-md">BKX</span>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface leading-none" data-design-text-token="headline-md">Kết nối</h1>
+            <span class="text-[11px] font-label text-[var(--acc-primary)]">Tài khoản: HUST</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleEmptyConnections()" class="px-3 py-1.5 rounded-full bg-[var(--acc-container)] border border-[var(--acc-border)] font-label text-label-sm text-[var(--acc-on-container)]">
+          <span id="toggle-empty-label" data-design-text-token="label-sm">Xem trạng thái trống</span>
+        </button>
+      </header>
+
+      <main id="connections-populated" class="flex-1 px-4 pt-4 flex flex-col gap-5">
+        <!-- New Mutual Matches (Each match retains their own university ring) -->
+        <section class="flex flex-col gap-2.5">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Kết nối mới</h2>
+          <div class="flex items-center gap-3 overflow-x-auto pb-1">
+            <button type="button" onclick="openChat('Khánh Linh', 'NEU', '../../images/portrait_neu_linh.jpg')" class="flex flex-col items-center gap-1.5 shrink-0">
+              <div class="relative p-0.5 rounded-full border-2 border-neu">
+                <img src="../../images/portrait_neu_linh.jpg" alt="Khánh Linh" class="w-16 h-16 rounded-full object-cover">
+              </div>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Khánh Linh</span>
+            </button>
+            <button type="button" onclick="openChat('Minh Anh', 'HUST', '../../images/portrait_hust_anh.jpg')" class="flex flex-col items-center gap-1.5 shrink-0">
+              <div class="relative p-0.5 rounded-full border-2 border-hust">
+                <img src="../../images/portrait_hust_anh.jpg" alt="Minh Anh" class="w-16 h-16 rounded-full object-cover">
+              </div>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Minh Anh</span>
+            </button>
+            <button type="button" onclick="openChat('Thu Trang', 'HUCE', '../../images/portrait_huce_trang.jpg')" class="flex flex-col items-center gap-1.5 shrink-0">
+              <div class="relative p-0.5 rounded-full border-2 border-huce">
+                <img src="../../images/portrait_huce_trang.jpg" alt="Thu Trang" class="w-16 h-16 rounded-full object-cover">
+              </div>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Thu Trang</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Conversation List -->
+        <section class="flex flex-col gap-2.5">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Tin nhắn</h2>
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="openChat('Khánh Linh', 'NEU', '../../images/portrait_neu_linh.jpg')" class="w-full text-left bg-surface-container-lowest border border-[var(--acc-border)] rounded-xl p-3.5 flex items-center gap-3 hover:bg-surface-container-low">
+              <img src="../../images/portrait_neu_linh.jpg" alt="Khánh Linh" class="w-12 h-12 rounded-full object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Khánh Linh</span>
+                    <span class="px-2 py-0.5 rounded-full bg-neu-container text-on-neu-container font-label text-label-sm shrink-0">NEU</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">14:20</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface font-medium truncate mt-0.5" data-design-text-token="body-md">Chiều nay cậu có ghé quán cà phê gần Trần Đại Nghĩa không?</p>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--acc-primary)] shrink-0" aria-label="Chưa đọc"></span>
+            </button>
+
+            <button type="button" onclick="openChat('Hoàng Nam', 'NEU', '../../images/portrait_neu_nam.jpg')" class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 flex items-center gap-3 hover:bg-surface-container-low">
+              <img src="../../images/portrait_neu_nam.jpg" alt="Hoàng Nam" class="w-12 h-12 rounded-full object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Hoàng Nam</span>
+                    <span class="px-2 py-0.5 rounded-full bg-neu-container text-on-neu-container font-label text-label-sm shrink-0">NEU</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">Hôm qua</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant truncate mt-0.5" data-design-text-token="body-md">Mình cũng hay chạy bộ ở công viên Thống Nhất sáng thứ 7.</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openChat('Thu Trang', 'HUCE', '../../images/portrait_huce_trang.jpg')" class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-xl p-3.5 flex items-center gap-3 hover:bg-surface-container-low">
+              <img src="../../images/portrait_huce_trang.jpg" alt="Thu Trang" class="w-12 h-12 rounded-full object-cover shrink-0">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-headline text-title-md text-on-surface truncate" data-design-text-token="title-md">Thu Trang</span>
+                    <span class="px-2 py-0.5 rounded-full bg-huce-container text-on-huce-container font-label text-label-sm shrink-0">HUCE</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">Thứ 5</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant truncate mt-0.5" data-design-text-token="body-md">Rất vui được làm quen với cậu!</p>
+              </div>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Empty State -->
+      <main id="connections-empty" hidden class="flex-1 px-4 pt-12 flex flex-col items-center text-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-[var(--acc-container)] flex items-center justify-center text-[var(--acc-primary)]">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">forum</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Chưa có kết nối và cuộc trò chuyện nào</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Khi bạn và một sinh viên khác cùng bấm Thích, hai bạn sẽ xuất hiện ở đây để bắt đầu trò chuyện.
+          </p>
+        </div>
+        <a href="../mobile-discovery/MobileDiscovery.html" class="min-h-[44px] px-6 py-2.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg inline-flex items-center justify-center">
+          <span data-design-text-token="label-lg">Quay lại Khám phá</span>
+        </a>
+      </main>
+    </div>
+
+    <!-- VIEW 2: Separate Mobile Conversation Screen (Account Theme bubbles + Match School Pill) -->
+    <div id="chat-screen-view" hidden class="flex-1 flex flex-col bg-surface-container-lowest min-h-screen z-40">
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-[var(--acc-border)] px-3 py-2.5 flex items-center gap-2.5">
+        <button type="button" onclick="closeChat()" aria-label="Quay lại danh sách" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-[var(--acc-container)] text-[var(--acc-primary)]">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <img id="chat-avatar" src="../../images/portrait_neu_linh.jpg" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h2 id="chat-name" class="font-headline text-title-md text-on-surface truncate">Khánh Linh</h2>
+            <span id="chat-uni" class="px-2 py-0.5 rounded-full bg-neu-container text-on-neu-container font-label text-label-sm">NEU</span>
+          </div>
+          <span class="font-body text-body-sm text-verified">Đã xác minh email trường</span>
+        </div>
+      </header>
+
+      <div id="chat-messages" class="flex-1 p-4 flex flex-col gap-3 bg-[var(--acc-surface)] overflow-y-auto pb-24">
+        <div class="self-center px-3 py-1 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] font-body text-body-sm text-on-surface-variant">Hôm nay</div>
+        <div class="self-start max-w-[80%] p-3 rounded-xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant">
+          <p class="font-body text-body-md text-on-surface">Chào cậu! Thấy cậu cũng thích cà phê và chụp ảnh quanh khu Bách–Kinh–Xây.</p>
+          <span class="font-body text-body-sm text-on-surface-variant block mt-1 tabular-nums">14:16</span>
+        </div>
+        <div class="self-end max-w-[80%] p-3 rounded-xl rounded-tr-sm bg-[var(--acc-primary)] text-[var(--acc-on-primary)]">
+          <p class="font-body text-body-md">Chào Linh, mình hay ngồi đọc sách ở mấy quán khu Trần Đại Nghĩa lắm!</p>
+          <span class="font-body text-body-sm opacity-80 block mt-1 tabular-nums">14:18</span>
+        </div>
+        <div class="self-start max-w-[80%] p-3 rounded-xl rounded-tl-sm bg-surface-container-lowest border border-outline-variant">
+          <p class="font-body text-body-md text-on-surface">Chiều nay cậu có ghé quán cà phê gần Trần Đại Nghĩa không?</p>
+          <span class="font-body text-body-sm text-on-surface-variant block mt-1 tabular-nums">14:20</span>
+        </div>
+      </div>
+
+      <!-- Message Composer -->
+      <form onsubmit="sendMsg(event)" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container-lowest border-t border-[var(--acc-border)] px-3 py-2.5 flex items-center gap-2 z-50">
+        <input id="chat-input" type="text" placeholder="Nhắn tin..." class="flex-1 min-h-[44px] px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+        <button type="submit" aria-label="Gửi tin nhắn" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] hover:opacity-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Shared 4-Item Bottom Navigation (Account Theme) -->
+    <nav id="bottom-nav" aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-[var(--acc-border)] px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="../mobile-discovery/MobileDiscovery.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm">Khám phá</span>
+      </a>
+      <a href="../mobile-school-map/MobileSchoolMap.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm">Bản đồ</span>
+      </a>
+      <a href="../mobile-connections/MobileConnections.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] rounded-md bg-[var(--acc-container)] text-[var(--acc-primary)] font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">chat_bubble</span>
+        <span data-design-text-token="label-sm">Kết nối</span>
+      </a>
+      <a href="../mobile-full-profile/MobileFullProfile.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm">Hồ sơ</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let isEmpty = false;
+    function toggleEmptyConnections() {
+      isEmpty = !isEmpty;
+      document.getElementById('connections-populated').hidden = isEmpty;
+      document.getElementById('connections-empty').hidden = !isEmpty;
+      document.getElementById('toggle-empty-label').textContent = isEmpty ? 'Xem danh sách' : 'Xem trạng thái trống';
+    }
+    function openChat(name, uni, avatar) {
+      document.getElementById('connections-list-view').hidden = true;
+      document.getElementById('bottom-nav').hidden = true;
+      document.getElementById('chat-screen-view').hidden = false;
+      document.getElementById('chat-name').textContent = name;
+      document.getElementById('chat-uni').textContent = uni;
+      document.getElementById('chat-avatar').src = avatar;
+    }
+    function closeChat() {
+      document.getElementById('chat-screen-view').hidden = true;
+      document.getElementById('connections-list-view').hidden = false;
+      document.getElementById('bottom-nav').hidden = false;
+    }
+    function sendMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const box = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'self-end max-w-[80%] p-3 rounded-xl rounded-tr-sm bg-[var(--acc-primary)] text-[var(--acc-on-primary)]';
+      div.innerHTML = `<p class="font-body text-body-md">${val}</p><span class="font-body text-body-sm opacity-80 block mt-1 tabular-nums">Vừa xong</span>`;
+      box.appendChild(div);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

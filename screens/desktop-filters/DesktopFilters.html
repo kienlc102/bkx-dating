@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ lọc (Desktop) — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+    .acc-slider { accent-color: var(--acc-primary); }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="hust" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen flex bg-[var(--acc-surface)] theme-transition">
+
+    <!-- Persistent Left Navigation Sidebar (Account Theme) -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-surface-container-lowest border-r border-[var(--acc-border)] p-5 flex-col justify-between theme-transition">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md">BKX</span>
+          <div>
+            <span class="font-headline text-title-md text-on-surface block leading-tight">BKX Match</span>
+            <span id="df-acc-sub" class="font-body text-body-sm text-[var(--acc-primary)] font-medium">Tài khoản: HUST</span>
+          </div>
+        </div>
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1.5">
+          <a href="../desktop-discovery/DesktopDiscovery.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md bg-[var(--acc-container)] text-[var(--acc-primary)] font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">explore</span>
+            <span>Khám phá</span>
+          </a>
+          <a href="../desktop-school-map/DesktopSchoolMap.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+            <span>Bản đồ</span>
+          </a>
+          <a href="../desktop-connections/DesktopConnections.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+            <span>Kết nối</span>
+          </a>
+          <a href="../desktop-full-profile/DesktopFullProfile.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>Hồ sơ</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Spacious Dialog Panel -->
+    <main class="flex-1 px-4 lg:px-8 py-8 flex items-start justify-center min-w-0">
+      <div role="dialog" aria-labelledby="filter-dialog-title" class="w-full max-w-4xl bg-surface-container-lowest border border-[var(--acc-border)] rounded-xl shadow-md overflow-hidden flex flex-col theme-transition">
+
+        <header class="px-6 py-4 border-b border-[var(--acc-border)] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 id="filter-dialog-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Bộ lọc khám phá</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">Tuỳ chỉnh trường, độ tuổi, sở thích và lối sống phù hợp với bạn.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 p-1 rounded-full bg-surface-container-low border border-[var(--acc-border)]">
+              <button type="button" onclick="setDfTheme('hust')" id="df-btn-hust" class="px-2.5 py-1 rounded-full text-xs font-label bg-hust text-white">HUST</button>
+              <button type="button" onclick="setDfTheme('neu')" id="df-btn-neu" class="px-2.5 py-1 rounded-full text-xs font-label text-on-surface-variant">NEU</button>
+              <button type="button" onclick="setDfTheme('huce')" id="df-btn-huce" class="px-2.5 py-1 rounded-full text-xs font-label text-on-surface-variant">HUCE</button>
+            </div>
+            <a href="../desktop-discovery/DesktopDiscovery.html" aria-label="Đóng bộ lọc" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-[var(--acc-container)] text-[var(--acc-primary)]">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- Left Column: A & B -->
+          <div class="flex flex-col gap-6">
+            <section class="flex flex-col gap-3.5 pb-5 border-b border-outline-variant">
+              <h2 class="font-headline text-title-md text-on-surface">A. Khu vực và trường</h2>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="min-h-9 px-3.5 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</button>
+                <button type="button" class="min-h-9 px-3.5 py-1.5 rounded-full bg-hust-container text-on-hust-container border border-hust-border font-label text-label-sm">HUST · Bách khoa</button>
+                <button type="button" class="min-h-9 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">HUCE · Xây dựng</button>
+                <button type="button" class="min-h-9 px-3.5 py-1.5 rounded-full bg-neu-container text-on-neu-container border border-neu-border font-label text-label-sm">NEU · Kinh tế Quốc dân</button>
+              </div>
+              <div class="flex flex-col gap-1.5 pt-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Khoảng cách tối đa</span>
+                  <span class="font-label text-label-md text-[var(--acc-primary)] tabular-nums">Trong bán kính 3 km</span>
+                </div>
+                <input type="range" min="1" max="15" value="3" class="w-full acc-slider">
+                <div class="flex items-center justify-between pt-1">
+                  <button type="button" onclick="document.getElementById('d-loc-err').hidden = !document.getElementById('d-loc-err').hidden" class="inline-flex items-center gap-1.5 min-h-8 px-3 py-1 rounded-full bg-[var(--acc-container)] border border-[var(--acc-border)] text-[var(--acc-on-container)] font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                    <span>Chọn khu vực</span>
+                  </button>
+                  <span class="font-body text-body-sm text-on-surface-variant">Không giới hạn</span>
+                </div>
+                <p id="d-loc-err" hidden class="p-2.5 rounded bg-warning-container text-on-warning-container font-body text-body-sm">
+                  Cần bật quyền vị trí hoặc chọn khu vực để sử dụng bộ lọc khoảng cách.
+                </p>
+              </div>
+            </section>
+
+            <section class="flex flex-col gap-4">
+              <h2 class="font-headline text-title-md text-on-surface">B. Người bạn muốn gặp</h2>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Độ tuổi (tối thiểu 18)</span>
+                  <span class="font-label text-label-md text-[var(--acc-primary)] tabular-nums">19 – 24 tuổi</span>
+                </div>
+                <input type="range" min="18" max="28" value="24" class="w-full acc-slider">
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface">Giới tính</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="min-h-8 px-3.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Không giới hạn</button>
+                  <button type="button" class="min-h-8 px-3.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Nữ</button>
+                  <button type="button" class="min-h-8 px-3.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Nam</button>
+                  <button type="button" class="min-h-8 px-3.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Khác</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-on-surface">Mục tiêu kết nối</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="min-h-8 px-3 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Mối quan hệ nghiêm túc</button>
+                  <button type="button" class="min-h-8 px-3 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Tìm hiểu trước</button>
+                  <button type="button" class="min-h-8 px-3 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Kết bạn</button>
+                  <button type="button" class="min-h-8 px-3 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Chưa xác định</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: C & D -->
+          <div class="flex flex-col gap-6">
+            <section class="flex flex-col gap-3 pb-5 border-b border-outline-variant">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface">C. Sở thích</h2>
+                <span class="font-label text-label-sm text-on-surface-variant">Không giới hạn</span>
+              </div>
+              <label class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" placeholder="Tìm kiếm sở thích..." class="w-full min-h-10 pl-10 pr-3.5 rounded bg-surface-container-low border border-outline-variant font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Cà phê</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Âm nhạc</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Bóng đá</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Gym</span>
+                <span class="px-3 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Đọc sách</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Du lịch</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Chụp ảnh</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Công nghệ</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Phim ảnh</span>
+                <span class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Nấu ăn</span>
+              </div>
+            </section>
+
+            <section class="flex flex-col gap-4">
+              <h2 class="font-headline text-title-md text-on-surface">D. Lối sống</h2>
+              <div class="grid grid-cols-1 gap-4">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1.5">Hút thuốc</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-3 py-1 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Không</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Thỉnh thoảng</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Thường xuyên</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1.5">Uống rượu bia</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-3 py-1 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Không</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Thỉnh thoảng</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Thường xuyên</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block mb-1.5">Có con</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-3 py-1 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Chưa có</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm">Đã có</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+
+        <!-- Sticky Dialog Footer (Account Theme) -->
+        <footer class="px-6 py-4 bg-[var(--acc-surface)] border-t border-[var(--acc-border)] flex items-center justify-end gap-3 theme-transition">
+          <button type="button" class="min-h-[44px] px-6 py-2.5 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            <span>Đặt lại</span>
+          </button>
+          <a href="../desktop-discovery/DesktopDiscovery.html" class="min-h-[44px] px-7 py-2.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg inline-flex items-center hover:opacity-95 theme-transition">
+            <span>Áp dụng bộ lọc</span>
+          </a>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+  <script>
+    const dfNames = { hust: 'HUST', neu: 'NEU', huce: 'HUCE' };
+    const dfActive = {
+      hust: 'px-2.5 py-1 rounded-full text-xs font-label bg-hust text-white',
+      neu: 'px-2.5 py-1 rounded-full text-xs font-label bg-neu text-white',
+      huce: 'px-2.5 py-1 rounded-full text-xs font-label bg-huce text-white'
+    };
+    function setDfTheme(s) {
+      document.getElementById('app-shell').setAttribute('data-account-theme', s);
+      document.getElementById('df-acc-sub').textContent = 'Tài khoản: ' + dfNames[s];
+      ['hust','neu','huce'].forEach(k => {
+        document.getElementById('df-btn-' + k).className = (k === s) ? dfActive[k] : 'px-2.5 py-1 rounded-full text-xs font-label text-on-surface-variant';
+      });
+    }
+  </script>
+</body>
+</html>

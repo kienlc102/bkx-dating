@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký &amp; Xác minh email trường — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    [data-account-theme="neutral"] {
+      --acc-primary: #1E293B; --acc-on-primary: #FFFFFF; --acc-secondary: #475569;
+      --acc-container: #F1F5F9; --acc-on-container: #1E293B; --acc-border: #E4E4E7; --acc-surface: #FAF9F7;
+    }
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="neutral" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface-container-lowest flex flex-col">
+
+    <!-- Onboarding Header (Neutral before verification -> School theme after verification) -->
+    <header class="px-4 py-4 border-b border-[var(--acc-border)] flex items-center justify-between theme-transition">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md theme-transition" data-design-text-token="label-md">BKX</span>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Bách–Kinh–Xây</span>
+      </div>
+      <span id="step-indicator" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Bước 1 / 3</span>
+    </header>
+
+    <!-- Step Switcher -->
+    <div class="px-4 pt-3">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-surface-container-low border border-[var(--acc-border)] theme-transition" role="tablist">
+        <button type="button" onclick="goStep(1)" id="nav-step-1" class="min-h-8 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">1. Email</button>
+        <button type="button" onclick="goStep(2)" id="nav-step-2" class="min-h-8 rounded-full text-on-surface-variant font-label text-label-sm">2. Mã OTP</button>
+        <button type="button" onclick="goStep(3)" id="nav-step-3" class="min-h-8 rounded-full text-on-surface-variant font-label text-label-sm">3. Hồ sơ</button>
+      </div>
+    </div>
+
+    <main class="flex-1 px-4 py-5 flex flex-col">
+
+      <!-- STEP 1: Đăng ký bằng email trường (Neutral Theme) -->
+      <section id="step-1" class="flex-1 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1.5">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Đăng ký bằng email trường</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Sử dụng email sinh viên để xác minh trường của bạn. Giao diện sẽ chuyển sang màu trường sau khi xác minh.
+            </p>
+          </div>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email sinh viên</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" id="uni-email-input" placeholder="Nhập email sinh viên của bạn" inputmode="email" class="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Chúng tôi không yêu cầu mật khẩu email trường và không công khai email của bạn.
+            </span>
+          </label>
+
+          <div class="p-3.5 rounded-md bg-[var(--acc-container)] border border-[var(--acc-border)] flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-[var(--acc-primary)] shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Dành riêng cho sinh viên từ <strong>18 tuổi trở lên</strong> đang theo học tại HUST, HUCE hoặc NEU.
+            </p>
+          </div>
+        </div>
+
+        <button type="button" onclick="goStep(2)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[48px] rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg hover:opacity-95">
+          <span data-design-text-token="label-lg">Gửi mã xác nhận</span>
+        </button>
+      </section>
+
+      <!-- STEP 2: Xác nhận email (OTP, still Neutral Theme) -->
+      <section id="step-2" hidden class="flex-1 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1.5">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Xác nhận email</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Mã gồm 6 chữ số đã được gửi tới <strong class="text-on-surface">m***@sis...</strong> và có hiệu lực trong 5 phút.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="otp-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mã xác nhận 6 chữ số</label>
+            <input id="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482910" class="w-full min-h-12 px-4 rounded-md bg-surface-container-low border border-outline-variant text-center font-mono text-mono-lg text-on-surface focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+            <div class="flex items-center justify-between text-body-sm">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Gửi lại mã sau 00:42</span>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="showOtpError('wrong')" class="font-label text-label-sm text-on-surface-variant underline">Thử báo lỗi sai</button>
+                <button type="button" onclick="showOtpError('expired')" class="font-label text-label-sm text-on-surface-variant underline">Hết hạn</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="otp-error-box" hidden role="alert" class="p-3.5 rounded-md bg-error-container text-on-error-container font-body text-body-sm flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+            <span id="otp-error-text" data-design-text-token="body-sm">Mã xác nhận không đúng. Vui lòng kiểm tra lại.</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" class="flex-1 min-h-[44px] rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Gửi lại mã</span>
+            </button>
+            <button type="button" onclick="goStep(1)" class="flex-1 min-h-[44px] rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Đổi email</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="goStep(3)" class="w-full min-h-[48px] rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg hover:opacity-95">
+          <span data-design-text-token="label-lg">Xác nhận</span>
+        </button>
+      </section>
+
+      <!-- STEP 3: Hoàn thiện hồ sơ (Switched to Verified School Account Theme) -->
+      <section id="step-3" hidden class="flex-1 flex flex-col gap-5 pb-6">
+        <div class="flex flex-col gap-1.5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Hoàn thiện hồ sơ</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Email chỉ dùng để xác minh trường, bạn tự chọn thông tin hiển thị công khai.
+          </p>
+        </div>
+
+        <!-- Auto-detected University + Verified Badge + Preview Switcher -->
+        <div class="p-3.5 rounded-xl bg-[var(--acc-container)] border border-[var(--acc-border)] flex flex-col gap-2.5 theme-transition">
+          <div class="flex items-center justify-between gap-2">
+            <span id="ob-uni-title" class="font-label text-label-md text-[var(--acc-on-container)]" data-design-text-token="label-md">HUST · Đại học Bách khoa Hà Nội</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-verified-container text-on-verified-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+              <span>Đã xác minh email trường</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-[var(--acc-on-container)]" data-design-text-token="body-sm">Nhận diện tự động từ email đã xác minh.</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="setVerifiedSchool('hust')" class="px-2 py-0.5 rounded-full text-[11px] font-label bg-hust text-white">HUST</button>
+              <button type="button" onclick="setVerifiedSchool('neu')" class="px-2 py-0.5 rounded-full text-[11px] font-label bg-neu text-white">NEU</button>
+              <button type="button" onclick="setVerifiedSchool('huce')" class="px-2 py-0.5 rounded-full text-[11px] font-label bg-huce text-white">HUCE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Display Name & Birth Date -->
+        <div class="grid grid-cols-1 gap-3.5">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tên hiển thị</span>
+            <input type="text" value="Minh Quân" class="w-full min-h-[44px] px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ngày sinh (chỉ hiển thị tuổi, tối thiểu 18+)</span>
+            <input type="date" value="2005-05-14" class="w-full min-h-[44px] px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Giới thiệu ngắn</span>
+            <textarea rows="2" class="w-full px-3.5 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">Thích chạy bộ công viên Thống Nhất và cà phê cuối tuần.</textarea>
+          </label>
+        </div>
+
+        <!-- Photos -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ảnh hồ sơ</span>
+          <div class="grid grid-cols-3 gap-2">
+            <img src="../../images/portrait_hust_minh.jpg" alt="Ảnh 1" class="aspect-square w-full object-cover rounded-md border border-[var(--acc-border)]">
+            <button type="button" class="aspect-square w-full rounded-md border border-dashed border-[var(--acc-primary)] bg-[var(--acc-container)] flex flex-col items-center justify-center text-[var(--acc-on-container)] gap-1">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_a_photo</span>
+              <span class="font-label text-label-sm">Thêm ảnh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Lifestyle + Public Visibility Toggle -->
+        <div class="p-3.5 rounded-xl bg-[var(--acc-container)] border border-[var(--acc-border)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Lối sống (tuỳ chọn)</span>
+            <label class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant cursor-pointer">
+              <input type="checkbox" checked class="rounded text-[var(--acc-primary)] focus:ring-[var(--acc-primary)]">
+              <span>Hiển thị công khai</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không hút thuốc</span>
+            <span class="px-3 py-1 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-sm">Không muốn tiết lộ</span>
+          </div>
+        </div>
+
+        <a href="../mobile-discovery/MobileDiscovery.html" class="w-full min-h-[48px] rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg inline-flex items-center justify-center hover:opacity-95 theme-transition">
+          <span data-design-text-token="label-lg">Hoàn tất &amp; bắt đầu khám phá</span>
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let verifiedSchool = 'hust';
+    const schoolFullNames = {
+      hust: 'HUST · Đại học Bách khoa Hà Nội',
+      neu: 'NEU · Đại học Kinh tế Quốc dân',
+      huce: 'HUCE · Trường ĐH Xây dựng Hà Nội'
+    };
+
+    function setVerifiedSchool(s) {
+      verifiedSchool = s;
+      document.getElementById('app-shell').setAttribute('data-account-theme', s);
+      document.getElementById('ob-uni-title').textContent = schoolFullNames[s];
+    }
+
+    function goStep(step) {
+      if (step < 3) {
+        document.getElementById('app-shell').setAttribute('data-account-theme', 'neutral');
+      } else {
+        document.getElementById('app-shell').setAttribute('data-account-theme', verifiedSchool);
+      }
+      [1, 2, 3].forEach(s => {
+        document.getElementById('step-' + s).hidden = (s !== step);
+        const tab = document.getElementById('nav-step-' + s);
+        tab.className = (s === step)
+          ? 'min-h-[34px] rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm'
+          : 'min-h-[34px] rounded-full text-on-surface-variant font-label text-label-sm';
+      });
+      document.getElementById('step-indicator').textContent = 'Bước ' + step + ' / 3';
+    }
+
+    function showOtpError(type) {
+      const box = document.getElementById('otp-error-box');
+      const txt = document.getElementById('otp-error-text');
+      box.hidden = false;
+      txt.textContent = type === 'expired'
+        ? 'Mã xác nhận đã hết hạn. Vui lòng bấm "Gửi lại mã" để nhận mã mới.'
+        : 'Mã xác nhận không đúng. Vui lòng kiểm tra lại.';
+    }
+  </script>
+</body>
+</html>

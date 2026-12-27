@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ chi tiết (Desktop) — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+
+    [data-profile-theme="hust"] {
+      --prof-primary: #B91C1C; --prof-on-primary: #FFFFFF; --prof-secondary: #D97706;
+      --prof-container: #FEF2F2; --prof-on-container: #7F1D1D; --prof-border: #FECACA; --prof-surface: #FAF8F6;
+      --prof-radius: 18px; --prof-chip-radius: 9999px;
+    }
+    [data-profile-theme="huce"] {
+      --prof-primary: #1E3A5F; --prof-on-primary: #FFFFFF; --prof-secondary: #18181B;
+      --prof-container: #EDF2F7; --prof-on-container: #0F172A; --prof-border: #CBD5E1; --prof-surface: #F4F6F8;
+      --prof-radius: 8px; --prof-chip-radius: 6px;
+    }
+    [data-profile-theme="neu"] {
+      --prof-primary: #005587; --prof-on-primary: #FFFFFF; --prof-secondary: #111827;
+      --prof-container: #EEF5F9; --prof-on-container: #003D62; --prof-border: #BFD9E8; --prof-surface: #EEF5F9;
+      --prof-radius: 24px; --prof-chip-radius: 9999px;
+    }
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, border-radius 220ms ease; }
+    .huce-grid-bg {
+      background-image: linear-gradient(to right, rgba(30, 58, 95, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(30, 58, 95, 0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="hust" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen flex bg-[var(--acc-surface)] theme-transition">
+
+    <!-- Persistent Left Navigation Sidebar (Account Theme) -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-surface-container-lowest border-r border-[var(--acc-border)] p-5 flex-col justify-between theme-transition">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-2.5 px-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md">BKX</span>
+          <div>
+            <span class="font-headline text-title-md text-on-surface block leading-tight">BKX Match</span>
+            <span class="font-body text-body-sm text-[var(--acc-primary)] font-medium">Tài khoản: HUST</span>
+          </div>
+        </div>
+        <nav aria-label="Điều hướng chính" class="flex flex-col gap-1.5">
+          <a href="../desktop-discovery/DesktopDiscovery.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span>Khám phá</span>
+          </a>
+          <a href="../desktop-school-map/DesktopSchoolMap.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">map</span>
+            <span>Bản đồ</span>
+          </a>
+          <a href="../desktop-connections/DesktopConnections.html" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
+            <span>Kết nối</span>
+          </a>
+          <a href="../desktop-full-profile/DesktopFullProfile.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3.5 py-2.5 rounded-md bg-[var(--acc-container)] text-[var(--acc-primary)] font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+            <span>Hồ sơ</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Header (Account Theme) -->
+      <header class="bg-surface-container-lowest border-b border-[var(--acc-border)] px-4 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3 theme-transition">
+        <div class="flex items-center gap-3">
+          <a href="../desktop-discovery/DesktopDiscovery.html" aria-label="Quay lại Khám phá" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-[var(--acc-container)] text-[var(--acc-primary)]">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 id="dfp-page-title" class="font-headline text-headline-lg text-on-surface">Hồ sơ chi tiết</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1 p-1 rounded-full bg-surface-container-low border border-[var(--acc-border)]">
+            <button type="button" onclick="setDVariant('neu')" id="dv-neu" class="min-h-8 px-4 rounded-full bg-neu text-white font-label text-label-sm">NEU</button>
+            <button type="button" onclick="setDVariant('huce')" id="dv-huce" class="min-h-8 px-4 rounded-full text-on-surface-variant font-label text-label-sm">HUCE</button>
+            <button type="button" onclick="setDVariant('hust')" id="dv-hust" class="min-h-8 px-4 rounded-full text-on-surface-variant font-label text-label-sm">HUST</button>
+            <button type="button" onclick="setDOwn()" id="dv-own" class="min-h-8 px-4 rounded-full text-on-surface-variant font-label text-label-sm">Hồ sơ của tôi</button>
+          </div>
+          <div class="relative">
+            <button type="button" onclick="document.getElementById('d-safety-menu').hidden = !document.getElementById('d-safety-menu').hidden" aria-label="Tuỳ chọn an toàn" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low text-on-surface-variant">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">more_horiz</span>
+            </button>
+            <div id="d-safety-menu" hidden class="absolute right-0 mt-1 w-44 bg-surface-container-lowest border border-[var(--acc-border)] rounded-md shadow-md py-1 z-30">
+              <button type="button" onclick="document.getElementById('d-safety-menu').hidden=true" class="w-full text-left px-4 py-2 font-body text-body-md text-on-surface hover:bg-surface-container-low flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span>
+                <span>Chặn</span>
+              </button>
+              <button type="button" onclick="document.getElementById('d-safety-menu').hidden=true" class="w-full text-left px-4 py-2 font-body text-body-md text-error hover:bg-error-container flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>
+                <span>Báo cáo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="dfp-container" data-profile-theme="neu" class="flex-1 max-w-5xl w-full mx-auto px-4 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Photo Gallery + Primary Actions (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-4 min-w-0">
+          <div style="border-radius: var(--prof-radius);" class="bg-surface-container-lowest border-2 border-[var(--prof-border)] overflow-hidden shadow-sm theme-transition">
+            <div class="relative aspect-[4/5] bg-[var(--prof-surface)]">
+              <img id="dfp-photo" src="../../images/portrait_neu_linh.jpg" alt="Ảnh hồ sơ" class="w-full h-full object-cover">
+            </div>
+            <div class="p-3 grid grid-cols-3 gap-2">
+              <img src="../../images/portrait_neu_linh.jpg" alt="Ảnh 1" class="aspect-square w-full object-cover rounded-md border-2 border-[var(--prof-primary)]">
+              <img src="../../images/portrait_hust_anh.jpg" alt="Ảnh 2" class="aspect-square w-full object-cover rounded-md border border-[var(--prof-border)]">
+              <img src="../../images/portrait_neu_nam.jpg" alt="Ảnh 3" class="aspect-square w-full object-cover rounded-md border border-[var(--prof-border)]">
+            </div>
+          </div>
+
+          <div id="dfp-actions" class="flex items-center gap-3">
+            <a href="../desktop-discovery/DesktopDiscovery.html" style="border-radius: var(--prof-chip-radius);" class="flex-1 min-h-12 inline-flex items-center justify-center gap-2 bg-surface-container-lowest border border-[var(--prof-border)] text-on-surface font-label text-label-lg hover:bg-surface-container-low theme-transition">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              <span>Bỏ qua</span>
+            </a>
+            <a href="../desktop-connections/DesktopConnections.html" style="border-radius: var(--prof-chip-radius);" class="flex-1 min-h-12 inline-flex items-center justify-center gap-2 bg-[var(--prof-primary)] text-[var(--prof-on-primary)] font-label text-label-lg shadow-sm hover:opacity-95 theme-transition">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+              <span>Thích</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: University Header & Details (7 cols) -->
+        <section style="border-radius: var(--prof-radius);" class="lg:col-span-7 bg-surface-container-lowest border-2 border-[var(--prof-border)] overflow-hidden shadow-sm min-w-0 theme-transition">
+          <div id="dfp-bar" class="h-2 w-full bg-[var(--prof-primary)] flex items-center justify-end theme-transition">
+            <span id="dfp-hust-gold" hidden class="w-24 h-full bg-hust-secondary"></span>
+          </div>
+          <div id="dfp-tint" class="p-6 bg-[var(--prof-container)] border-b border-[var(--prof-border)] flex flex-col gap-3 theme-transition">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 id="dfp-name" class="font-headline text-display-lg-mobile text-on-surface">Khánh Linh, 21</h2>
+                <p id="dfp-major" class="font-body text-body-md text-on-surface-variant">Marketing · Năm 3</p>
+              </div>
+              <span id="dfp-badge" style="border-radius: var(--prof-chip-radius);" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-surface-container-lowest border border-[var(--prof-border)] text-[var(--prof-on-container)] font-label text-label-sm shrink-0">
+                <span id="dfp-dot" class="w-2 h-2 rounded-full bg-[var(--prof-primary)]" aria-hidden="true"></span>
+                <span id="dfp-uni">NEU · ĐH Kinh tế Quốc dân</span>
+              </span>
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-verified-container text-on-verified-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <span>Đã xác minh email trường</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <h3 class="font-headline text-title-md text-on-surface">Giới thiệu</h3>
+              <p id="dfp-bio" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+                Học Marketing tại NEU. Thích chụp ảnh film quanh phố cổ, nấu ăn đơn giản tại nhà và nghe nhạc indie vào buổi tối.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h3 class="font-headline text-title-md text-on-surface">Mục tiêu kết nối</h3>
+              <div>
+                <span id="dfp-intent" style="border-radius: var(--prof-chip-radius);" class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[var(--prof-container)] border border-[var(--prof-border)] text-[var(--prof-on-container)] font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">diversity_1</span>
+                  <span>Tìm hiểu trước</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h3 class="font-headline text-title-md text-on-surface">Sở thích</h3>
+              <div id="dfp-interests" class="flex flex-wrap gap-2">
+                <span style="border-radius: var(--prof-chip-radius);" class="px-3.5 py-1.5 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-md">Chụp ảnh</span>
+                <span style="border-radius: var(--prof-chip-radius);" class="px-3.5 py-1.5 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-md">Âm nhạc</span>
+                <span style="border-radius: var(--prof-chip-radius);" class="px-3.5 py-1.5 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-md">Nấu ăn</span>
+                <span style="border-radius: var(--prof-chip-radius);" class="px-3.5 py-1.5 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-md">Cà phê</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5 pt-4 border-t border-outline-variant">
+              <h3 class="font-headline text-title-md text-on-surface">Lối sống đã chia sẻ</h3>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-3.5 rounded bg-[var(--prof-surface)] border border-[var(--prof-border)]">
+                  <span class="font-label text-label-sm text-on-surface-variant block">Hút thuốc</span>
+                  <span class="font-body text-body-md text-on-surface">Không</span>
+                </div>
+                <div class="p-3.5 rounded bg-[var(--prof-surface)] border border-[var(--prof-border)]">
+                  <span class="font-label text-label-sm text-on-surface-variant block">Uống rượu bia</span>
+                  <span class="font-body text-body-md text-on-surface">Thỉnh thoảng</span>
+                </div>
+                <div class="p-3.5 rounded bg-[var(--prof-surface)] border border-[var(--prof-border)]">
+                  <span class="font-label text-label-sm text-on-surface-variant block">Chiều cao</span>
+                  <span class="font-body text-body-md text-on-surface tabular-nums">164 cm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const dVars = {
+      neu: { name: 'Khánh Linh, 21', major: 'Marketing · Năm 3', photo: '../../images/portrait_neu_linh.jpg', uni: 'NEU · ĐH Kinh tế Quốc dân', bio: 'Học Marketing tại NEU. Thích chụp ảnh film quanh phố cổ, nấu ăn đơn giản tại nhà và nghe nhạc indie vào buổi tối.', intent: 'Tìm hiểu trước', interests: ['Chụp ảnh', 'Âm nhạc', 'Nấu ăn', 'Cà phê'] },
+      huce: { name: 'Đức Anh, 22', major: 'Kiến trúc · Năm 4', photo: '../../images/portrait_huce_duc.jpg', uni: 'HUCE · ĐH Xây dựng Hà Nội', bio: 'Sinh viên năm 4 Kiến trúc. Thích không gian cà phê tối giản, xem phim tài liệu và đá bóng cùng bạn bè mỗi chiều thứ 6.', intent: 'Mối quan hệ nghiêm túc', interests: ['Phim ảnh', 'Bóng đá', 'Cà phê', 'Chụp ảnh'] },
+      hust: { name: 'Minh Quân, 21', major: 'Khoa học máy tính · Năm 3', photo: '../../images/portrait_hust_minh.jpg', uni: 'HUST · ĐH Bách khoa Hà Nội', bio: 'Sinh viên năm 3 Khoa học máy tính. Cuối tuần hay chạy bộ ở công viên Thống Nhất, thích thử các quán cà phê rang xay quanh khu Bách–Kinh–Xây và đọc sách công nghệ.', intent: 'Tìm hiểu trước', interests: ['Cà phê', 'Công nghệ', 'Đọc sách', 'Du lịch'] }
+    };
+
+    function resetDTabs() {
+      ['neu','huce','hust','own'].forEach(x => {
+        document.getElementById('dv-' + x).className = 'min-h-8 px-4 rounded-full text-on-surface-variant font-label text-label-sm';
+      });
+    }
+
+    function setDVariant(k) {
+      const v = dVars[k];
+      document.getElementById('dfp-container').setAttribute('data-profile-theme', k);
+      document.getElementById('dfp-hust-gold').hidden = (k !== 'hust');
+      document.getElementById('dfp-tint').classList.toggle('huce-grid-bg', k === 'huce');
+      document.getElementById('dfp-actions').hidden = false;
+      document.getElementById('dfp-page-title').textContent = 'Hồ sơ chi tiết';
+
+      document.getElementById('dfp-photo').src = v.photo;
+      document.getElementById('dfp-name').textContent = v.name;
+      document.getElementById('dfp-major').textContent = v.major;
+      document.getElementById('dfp-uni').textContent = v.uni;
+      document.getElementById('dfp-bio').textContent = v.bio;
+      document.getElementById('dfp-intent').querySelector('span:last-child').textContent = v.intent;
+      document.getElementById('dfp-interests').innerHTML = v.interests.map(i => `<span style="border-radius: var(--prof-chip-radius);" class="px-3.5 py-1.5 bg-[var(--prof-container)] text-[var(--prof-on-container)] border border-[var(--prof-border)] font-label text-label-md">${i}</span>`).join('');
+
+      resetDTabs();
+      const colors = { neu: 'bg-neu text-white', huce: 'bg-huce text-white', hust: 'bg-hust text-white' };
+      document.getElementById('dv-' + k).className = 'min-h-8 px-4 rounded-full font-label text-label-sm ' + colors[k];
+    }
+
+    function setDOwn() {
+      setDVariant('hust');
+      document.getElementById('dfp-actions').hidden = true;
+      document.getElementById('dfp-page-title').textContent = 'Hồ sơ của tôi (Giao diện tài khoản HUST)';
+      resetDTabs();
+      document.getElementById('dv-own').className = 'min-h-8 px-4 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm';
+    }
+  </script>
+</body>
+</html>

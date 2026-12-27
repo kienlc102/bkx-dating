@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ lọc — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+    .theme-transition { transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease; }
+    .acc-slider { accent-color: var(--acc-primary); }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="hust" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased theme-transition">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface-container-lowest flex flex-col relative pb-24">
+
+    <!-- Task Flow Header (Account Theme) -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-[var(--acc-border)] px-4 py-3 flex items-center justify-between theme-transition">
+      <div class="flex items-center gap-2">
+        <a href="../mobile-discovery/MobileDiscovery.html" aria-label="Quay lại Khám phá" class="inline-flex items-center justify-center w-11 h-11 rounded-full hover:bg-[var(--acc-container)] text-[var(--acc-primary)]">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface leading-none" data-design-text-token="headline-md">Bộ lọc</h1>
+          <span id="mf-acc-label" class="text-[11px] font-label text-[var(--acc-primary)]">Tài khoản: HUST</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1" role="group" aria-label="Xem theo giao diện tài khoản">
+        <button type="button" onclick="setMfTheme('hust')" id="mf-btn-hust" class="px-2 py-1 rounded-full text-[11px] font-label bg-hust text-white">HUST</button>
+        <button type="button" onclick="setMfTheme('neu')" id="mf-btn-neu" class="px-2 py-1 rounded-full text-[11px] font-label bg-surface-container-low text-on-surface-variant">NEU</button>
+        <button type="button" onclick="setMfTheme('huce')" id="mf-btn-huce" class="px-2 py-1 rounded-full text-[11px] font-label bg-surface-container-low text-on-surface-variant">HUCE</button>
+      </div>
+    </header>
+
+    <!-- Scrollable Filter Sections -->
+    <main class="flex-1 px-4 py-5 flex flex-col gap-6">
+
+      <!-- Section A: Khu vực và trường -->
+      <section class="flex flex-col gap-3.5 pb-5 border-b border-outline-variant">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">A. Khu vực và trường</h2>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Chọn trường đại học</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleAccChip(this)" aria-pressed="true" class="chip-selected inline-flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-md theme-transition">
+              <span data-design-text-token="label-md">Không giới hạn</span>
+            </button>
+            <button type="button" onclick="toggleChip(this)" aria-pressed="true" class="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 rounded-full bg-hust-container text-on-hust-container border border-hust-border font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-hust" aria-hidden="true"></span>
+              <span data-design-text-token="label-md">HUST · Bách khoa</span>
+            </button>
+            <button type="button" onclick="toggleChip(this)" aria-pressed="false" class="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-huce" aria-hidden="true"></span>
+              <span data-design-text-token="label-md">HUCE · Xây dựng</span>
+            </button>
+            <button type="button" onclick="toggleChip(this)" aria-pressed="true" class="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-1.5 rounded-full bg-neu-container text-on-neu-container border border-neu-border font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-neu" aria-hidden="true"></span>
+              <span data-design-text-token="label-md">NEU · Kinh tế Quốc dân</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Distance Slider -->
+        <div class="flex flex-col gap-2 pt-1">
+          <div class="flex items-center justify-between">
+            <label for="distance-range" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Khoảng cách tối đa</label>
+            <span id="distance-val" class="font-label text-label-md text-[var(--acc-primary)] tabular-nums" data-design-text-token="label-md">Trong bán kính 3 km</span>
+          </div>
+          <input id="distance-range" type="range" min="1" max="15" value="3" oninput="updateDistance(this.value)" class="w-full acc-slider">
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="toggleLocationWarning()" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-[var(--acc-container)] border border-[var(--acc-border)] text-[var(--acc-on-container)] font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm">Chọn khu vực</span>
+            </button>
+            <button type="button" onclick="setDistanceUnlimited()" class="inline-flex items-center min-h-[36px] px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Không giới hạn</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Chỉ dùng khu vực ước lượng quanh Bách–Kinh–Xây, không hiển thị vị trí chính xác của bạn.
+          </p>
+          <div id="location-unavailable" hidden class="p-3 rounded bg-warning-container text-on-warning-container font-body text-body-sm flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+            <span data-design-text-token="body-sm">Chưa có quyền truy cập vị trí. Bạn cần bật vị trí hoặc chọn khu vực để dùng bộ lọc khoảng cách.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section B: Người bạn muốn gặp -->
+      <section class="flex flex-col gap-4 pb-5 border-b border-outline-variant">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">B. Người bạn muốn gặp</h2>
+
+        <!-- Age Range (min 18) -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label for="age-max" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Độ tuổi (tối thiểu 18)</label>
+            <span id="age-val" class="font-label text-label-md text-[var(--acc-primary)] tabular-nums" data-design-text-token="label-md">19 – 24 tuổi</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Từ (18+)</span>
+              <input id="age-min" type="range" min="18" max="26" value="19" oninput="updateAge()" class="w-full acc-slider">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Đến</span>
+              <input id="age-max" type="range" min="19" max="30" value="24" oninput="updateAge()" class="w-full acc-slider">
+            </label>
+          </div>
+        </div>
+
+        <!-- Gender Preferences -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Giới tính muốn gặp</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Không giới hạn</button>
+            <button type="button" onclick="selectSingle(this)" class="chip-selected min-h-[36px] px-3.5 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-md">Nữ</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Nam</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Khác</button>
+          </div>
+        </div>
+
+        <!-- Relationship Intentions -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mục tiêu kết nối</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleAccChip(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Không giới hạn</button>
+            <button type="button" onclick="toggleAccChip(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Mối quan hệ nghiêm túc</button>
+            <button type="button" onclick="toggleAccChip(this)" class="chip-selected min-h-[36px] px-3.5 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-md">Tìm hiểu trước</button>
+            <button type="button" onclick="toggleAccChip(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Kết bạn</button>
+            <button type="button" onclick="toggleAccChip(this)" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Chưa xác định</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section C: Sở thích -->
+      <section class="flex flex-col gap-3.5 pb-5 border-b border-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">C. Sở thích</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Không giới hạn</span>
+        </div>
+
+        <label class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" id="interest-search" oninput="filterInterests(this.value)" placeholder="Tìm kiếm sở thích..." class="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-[var(--acc-primary)] focus:ring-1 focus:ring-[var(--acc-primary)]">
+        </label>
+
+        <div id="interest-list" class="flex flex-wrap gap-2">
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item chip-selected min-h-[36px] px-3.5 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-md">Cà phê</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Âm nhạc</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Bóng đá</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Gym</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item chip-selected min-h-[36px] px-3.5 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-md">Đọc sách</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Du lịch</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Chụp ảnh</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Công nghệ</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Phim ảnh</button>
+          <button type="button" onclick="toggleAccChip(this)" class="interest-item min-h-[36px] px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md">Nấu ăn</button>
+        </div>
+      </section>
+
+      <!-- Section D: Lối sống -->
+      <section class="flex flex-col gap-4">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">D. Lối sống</h2>
+
+        <!-- Hút thuốc -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Hút thuốc</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectSingle(this)" class="chip-selected min-h-[36px] px-3 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Không</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Thỉnh thoảng</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Thường xuyên</button>
+          </div>
+        </div>
+
+        <!-- Uống rượu bia -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Uống rượu bia</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectSingle(this)" class="chip-selected min-h-[36px] px-3 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Không</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Thỉnh thoảng</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Thường xuyên</button>
+          </div>
+        </div>
+
+        <!-- Có con -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Có con</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectSingle(this)" class="chip-selected min-h-[36px] px-3 py-1.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-sm">Không giới hạn</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Chưa có</button>
+            <button type="button" onclick="selectSingle(this)" class="min-h-[36px] px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Đã có</button>
+          </div>
+        </div>
+
+        <!-- Optional Height Range -->
+        <div class="flex flex-col gap-2 pt-1">
+          <div class="flex items-center justify-between">
+            <label for="height-range" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Chiều cao (tuỳ chọn)</label>
+            <span id="height-val" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Không giới hạn</span>
+          </div>
+          <input id="height-range" type="range" min="145" max="195" value="165" oninput="document.getElementById('height-val').textContent='Từ ' + this.value + ' cm'" class="w-full acc-slider">
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Footer (Account Theme) -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-[var(--acc-border)] px-4 py-3 flex items-center gap-3 theme-transition">
+      <button type="button" onclick="resetFilters()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-5 py-2.5 rounded-full bg-surface-container-lowest border border-[var(--acc-border)] text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+        <span data-design-text-token="label-lg">Đặt lại</span>
+      </button>
+      <a href="../mobile-discovery/MobileDiscovery.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 min-h-[44px] px-6 py-2.5 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-label text-label-lg inline-flex items-center justify-center hover:opacity-95 theme-transition">
+        <span data-design-text-token="label-lg">Áp dụng bộ lọc</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    const mfNames = { hust: 'HUST', neu: 'NEU', huce: 'HUCE' };
+    const mfActive = {
+      hust: 'px-2 py-1 rounded-full text-[11px] font-label bg-hust text-white',
+      neu: 'px-2 py-1 rounded-full text-[11px] font-label bg-neu text-white',
+      huce: 'px-2 py-1 rounded-full text-[11px] font-label bg-huce text-white'
+    };
+    function setMfTheme(s) {
+      document.getElementById('app-shell').setAttribute('data-account-theme', s);
+      document.getElementById('mf-acc-label').textContent = 'Tài khoản: ' + mfNames[s];
+      ['hust','neu','huce'].forEach(k => {
+        document.getElementById('mf-btn-' + k).className = (k === s) ? mfActive[k] : 'px-2 py-1 rounded-full text-[11px] font-label bg-surface-container-low text-on-surface-variant';
+      });
+    }
+    function updateDistance(val) { document.getElementById('distance-val').textContent = 'Trong bán kính ' + val + ' km'; }
+    function setDistanceUnlimited() { document.getElementById('distance-val').textContent = 'Không giới hạn'; }
+    function toggleLocationWarning() { const el = document.getElementById('location-unavailable'); el.hidden = !el.hidden; }
+    function updateAge() {
+      const min = parseInt(document.getElementById('age-min').value, 10);
+      const max = parseInt(document.getElementById('age-max').value, 10);
+      document.getElementById('age-val').textContent = Math.min(min, max) + ' – ' + Math.max(min, max) + ' tuổi';
+    }
+    function toggleChip(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+    }
+    function toggleAccChip(btn) {
+      const isSelected = btn.classList.contains('chip-selected');
+      if (isSelected) {
+        btn.classList.remove('chip-selected', 'bg-[var(--acc-primary)]', 'text-[var(--acc-on-primary)]');
+        btn.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface');
+      } else {
+        btn.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface');
+        btn.classList.add('chip-selected', 'bg-[var(--acc-primary)]', 'text-[var(--acc-on-primary)]');
+      }
+    }
+    function selectSingle(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(s => {
+        s.classList.remove('chip-selected', 'bg-[var(--acc-primary)]', 'text-[var(--acc-on-primary)]');
+        s.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface');
+      });
+      btn.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface');
+      btn.classList.add('chip-selected', 'bg-[var(--acc-primary)]', 'text-[var(--acc-on-primary)]');
+    }
+    function filterInterests(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.interest-item').forEach(btn => { btn.hidden = q && !btn.textContent.toLowerCase().includes(q); });
+    }
+    function resetFilters() {
+      document.getElementById('distance-range').value = 5;
+      document.getElementById('distance-val').textContent = 'Không giới hạn';
+      document.getElementById('age-min').value = 18;
+      document.getElementById('age-max').value = 25;
+      document.getElementById('age-val').textContent = '18 – 25 tuổi';
+      document.getElementById('height-val').textContent = 'Không giới hạn';
+    }
+  </script>
+</body>
+</html>

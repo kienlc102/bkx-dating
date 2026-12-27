@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản đồ trường — BKX Match</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    [data-account-theme="hust"] {
+      --acc-primary: #B91C1C; --acc-on-primary: #FFFFFF; --acc-secondary: #D97706;
+      --acc-container: #FEF2F2; --acc-on-container: #7F1D1D; --acc-border: #FECACA; --acc-surface: #FAF8F6;
+    }
+    [data-account-theme="huce"] {
+      --acc-primary: #1E3A5F; --acc-on-primary: #FFFFFF; --acc-secondary: #18181B;
+      --acc-container: #EDF2F7; --acc-on-container: #0F172A; --acc-border: #CBD5E1; --acc-surface: #F4F6F8;
+    }
+    [data-account-theme="neu"] {
+      --acc-primary: #005587; --acc-on-primary: #FFFFFF; --acc-secondary: #111827;
+      --acc-container: #EEF5F9; --acc-on-container: #003D62; --acc-border: #BFD9E8; --acc-surface: #EEF5F9;
+    }
+  </style>
+</head>
+<body id="app-shell" data-account-theme="hust" class="bg-[var(--acc-surface)] text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-[var(--acc-surface)] flex flex-col relative pb-24">
+
+    <!-- Shared Mobile Header (Account Theme) -->
+    <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-[var(--acc-border)] px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--acc-primary)] text-[var(--acc-on-primary)] font-headline text-label-md" data-design-text-token="label-md">BKX</span>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface leading-none" data-design-text-token="headline-md">Bản đồ trường</h1>
+          <span class="text-[11px] font-label text-[var(--acc-primary)]">Tài khoản: HUST</span>
+        </div>
+      </div>
+      <a href="../mobile-connections/MobileConnections.html" aria-label="Tin nhắn, có tin nhắn chưa đọc" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--acc-container)] text-[var(--acc-on-container)] hover:opacity-90 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Tin nhắn chưa đọc" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-like ring-2 ring-surface-container-lowest"></span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 pt-3 flex flex-col gap-3.5">
+
+      <!-- Top Bar: 3D Label, 2D/3D Toggle & All Schools -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="map-mode-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">view_in_ar</span>
+          <span id="map-mode-label">Mô hình 3D mô phỏng</span>
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggle2D3D()" id="btn-toggle-2d3d" aria-pressed="false" class="min-h-10 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+            <span id="btn-2d3d-text" data-design-text-token="label-sm">2D / 3D</span>
+          </button>
+          <button type="button" onclick="selectSchool('all')" id="btn-all-schools" class="min-h-10 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">
+            <span data-design-text-token="label-sm">Tất cả trường</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Accessibility & State Preview Strip -->
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chế độ hiển thị bản đồ">
+        <button type="button" onclick="setViewMode('3d')" id="state-3d" class="min-h-9 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">3D</button>
+        <button type="button" onclick="setViewMode('2d')" id="state-2d" class="min-h-9 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">2D dự phòng</button>
+        <button type="button" onclick="setViewMode('loading')" id="state-loading" class="min-h-9 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Đang tải</button>
+        <button type="button" onclick="toggleReducedMotion()" id="state-motion" aria-pressed="false" class="min-h-9 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">Giảm chuyển động</button>
+      </div>
+
+      <!-- Main Interactive Map Viewport (Pan-Y preserved for page scrolling) -->
+      <section class="relative bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm" style="touch-action: pan-y;" aria-label="Bản đồ khu vực Bách - Kinh - Xây">
+
+        <!-- North Indicator -->
+        <div class="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest/95 border border-outline-variant shadow-sm font-label text-label-sm text-on-surface">
+          <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">north</span>
+          <span>Bắc</span>
+        </div>
+
+        <!-- Compact Map Controls (Zoom In, Zoom Out, Reset View) -->
+        <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5" role="group" aria-label="Điều khiển góc nhìn bản đồ">
+          <button type="button" onclick="zoomMap(0.14)" aria-label="Phóng to" class="w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm text-on-surface inline-flex items-center justify-center hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" onclick="zoomMap(-0.14)" aria-label="Thu nhỏ" class="w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm text-on-surface inline-flex items-center justify-center hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" onclick="resetView()" aria-label="Đặt lại góc nhìn" title="Đặt lại góc nhìn" class="w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm text-on-surface inline-flex items-center justify-center hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">center_focus_strong</span>
+          </button>
+        </div>
+
+        <!-- 3D Low-Poly Diorama View (Geographically Aligned: Giải Phóng N-S corridor + Đại Cồ Việt E-W) -->
+        <div id="view-3d" class="w-full bg-surface overflow-hidden">
+          <div id="diorama-stage" class="transition-transform duration-300 ease-out origin-center">
+            <svg viewBox="0 0 360 330" class="w-full h-auto block" role="img" aria-label="Mô hình 3D mô phỏng khu vực Bách - Kinh - Xây theo trục Giải Phóng và Đại Cồ Việt">
+              <!-- Soft Base Ground -->
+              <rect width="360" height="330" fill="#F5F3EE"/>
+              <!-- Tilted Terrain Slab (3D Diorama Base) -->
+              <polygon points="18,46 336,24 348,292 26,316" fill="#ECEAE3" stroke="#D8D4CA" stroke-width="1.5"/>
+              <polygon points="26,316 348,292 348,306 26,326" fill="#DCD7CB"/>
+
+              <!-- Công viên Thống Nhất (NW Greenery, north of Đại Cồ Việt / west of Giải Phóng) -->
+              <polygon points="22,48 92,42 96,92 24,98" fill="#DCECE0" stroke="#C5DEC9" stroke-width="1"/>
+              <!-- Stylized Low-Poly Trees -->
+              <polygon points="44,62 36,74 52,74" fill="#84B892"/>
+              <polygon points="70,56 62,68 78,68" fill="#74AA83"/>
+
+              <!-- Verified Road Network (Tilted Perspective) -->
+              <!-- Đường Đại Cồ Việt (E-W across North) -->
+              <polygon points="18,96 338,74 340,88 20,110" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+              <!-- Đường Giải Phóng (N-S along West corridor) -->
+              <polygon points="88,42 104,40 122,306 104,308" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+              <!-- Phố Trần Đại Nghĩa (N-S parallel East of campuses) -->
+              <polygon points="236,80 248,79 266,296 254,297" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1"/>
+              <!-- Phố Lê Thanh Nghị / Tạ Quang Bửu (E-W between HUST & HUCE/NEU) -->
+              <polygon points="108,180 342,164 343,174 109,190" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1"/>
+
+              <!-- Street Labels -->
+              <text x="195" y="79" fill="#52525B" font-size="9" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-4 195 79)">Đ. Đại Cồ Việt</text>
+              <text x="86" y="218" fill="#52525B" font-size="9" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-86 86 218)">Đ. Giải Phóng</text>
+              <text x="262" y="214" fill="#71717A" font-size="8.5" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-86 262 214)">Trần Đại Nghĩa</text>
+              <text x="242" y="164" fill="#71717A" font-size="8.5" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-4 242 164)">Lê Thanh Nghị</text>
+
+              <!-- CAMPUS 1: HUST — 1 Đại Cồ Việt (North, large 26ha block) -->
+              <g onclick="selectSchool('hust')" class="cursor-pointer" role="button" tabindex="0" aria-label="Chọn Đại học Bách khoa Hà Nội, 1 Đại Cồ Việt">
+                <!-- Campus Pad & Selection Outline -->
+                <polygon id="pad-hust" points="106,104 236,94 242,170 112,180" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.5"/>
+                <!-- Subtle Ground Shadow -->
+                <polygon points="134,122 184,118 190,148 140,152" fill="#E4C7C7"/>
+                <!-- Low-Poly 3D Building C1 (Main Block) -->
+                <polygon points="130,118 178,114 178,100 130,104" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+                <polygon points="178,114 188,120 188,106 178,100" fill="#E4E4E7" stroke="#D4D4D8" stroke-width="1"/>
+                <polygon points="130,104 178,100 188,106 140,110" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1"/>
+                <!-- Low-Poly 3D Library Block -->
+                <polygon points="190,136 220,134 220,116 190,118" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+                <polygon points="220,134 228,140 228,122 220,116" fill="#E4E4E7" stroke="#D4D4D8" stroke-width="1"/>
+                <polygon points="190,118 220,116 228,122 198,124" fill="#F87171" stroke="#B91C1C" stroke-width="1"/>
+                <!-- Stylized Cổng Parabol Accent -->
+                <path d="M116 154 Q122 138 128 154" fill="none" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Elevated Legible University Marker -->
+                <rect x="130" y="64" width="98" height="24" rx="12" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="179" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">HUST · Bách khoa</text>
+              </g>
+
+              <!-- CAMPUS 2: HUCE — 55 Giải Phóng (Mid-corridor, compact block east of Giải Phóng) -->
+              <g onclick="selectSchool('huce')" class="cursor-pointer" role="button" tabindex="0" aria-label="Chọn Trường Đại học Xây dựng Hà Nội, 55 Giải Phóng">
+                <polygon id="pad-huce" points="116,192 204,186 208,234 120,240" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+                <!-- Shadow -->
+                <polygon points="134,206 186,202 190,226 138,230" fill="#CBD5E1"/>
+                <!-- Low-Poly 3D Building H1 -->
+                <polygon points="130,202 168,199 168,184 130,187" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                <polygon points="168,199 176,204 176,189 168,184" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1"/>
+                <polygon points="130,187 168,184 176,189 138,192" fill="#64748B" stroke="#334155" stroke-width="1"/>
+                <!-- Low-Poly 3D Lab Tower -->
+                <polygon points="176,214 194,213 194,194 176,195" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                <polygon points="176,195 194,194 200,198 182,199" fill="#475569" stroke="#334155" stroke-width="1"/>
+                <!-- Elevated Legible University Marker -->
+                <rect x="114" y="152" width="96" height="24" rx="12" fill="#334155" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="162" y="168" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">HUCE · Xây dựng</text>
+              </g>
+
+              <!-- CAMPUS 3: NEU — 207 Giải Phóng (South along Giải Phóng toward Ngã tư Vọng) -->
+              <g onclick="selectSchool('neu')" class="cursor-pointer" role="button" tabindex="0" aria-label="Chọn Đại học Kinh tế Quốc dân, 207 Giải Phóng">
+                <polygon id="pad-neu" points="122,248 248,239 252,294 126,304" fill="#EEF5F9" stroke="#005587" stroke-width="1.5"/>
+                <!-- Shadow -->
+                <polygon points="148,262 222,257 228,284 154,289" fill="#BFD9E8"/>
+                <!-- Low-Poly 3D Building A1/A2 -->
+                <polygon points="144,258 212,253 212,235 144,240" fill="#FFFFFF" stroke="#BFD9E8" stroke-width="1"/>
+                <polygon points="212,253 222,259 222,241 212,235" fill="#EEF5F9" stroke="#BFD9E8" stroke-width="1"/>
+                <polygon points="144,240 212,235 222,241 154,246" fill="#005587" stroke="#00436B" stroke-width="1"/>
+                <!-- Elevated Legible University Marker -->
+                <rect x="136" y="210" width="96" height="24" rx="12" fill="#005587" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="184" y="226" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">NEU · Kinh tế QD</text>
+              </g>
+            </svg>
+          </div>
+          <div class="px-3.5 py-2 bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Trục Giải Phóng – Đại Cồ Việt (chỉ định hướng khu vực)</span>
+            <span class="font-label text-label-sm text-on-surface-variant shrink-0" id="zoom-readout">100%</span>
+          </div>
+        </div>
+
+        <!-- 2D Fallback Map View -->
+        <div id="view-2d" hidden class="w-full bg-surface-container-lowest">
+          <svg viewBox="0 0 360 300" class="w-full h-auto block" role="img" aria-label="Bản đồ 2D dự phòng khu vực Bách - Kinh - Xây">
+            <rect width="360" height="300" fill="#F8F7F4"/>
+            <!-- Công viên Thống Nhất -->
+            <rect x="12" y="12" width="70" height="46" rx="10" fill="#E6F2E8"/>
+            <!-- Roads -->
+            <path d="M0 66 L360 66" stroke="#E4E4E7" stroke-width="10"/>
+            <path d="M90 0 L90 300" stroke="#E4E4E7" stroke-width="10"/>
+            <path d="M240 66 L240 300" stroke="#E4E4E7" stroke-width="8"/>
+            <path d="M90 154 L360 154" stroke="#E4E4E7" stroke-width="7"/>
+
+            <text x="190" y="60" fill="#52525B" font-size="9.5" font-family="Be Vietnam Pro, sans-serif">Đ. Đại Cồ Việt</text>
+            <text x="16" y="170" fill="#52525B" font-size="9.5" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-90 16 170)">Đ. Giải Phóng</text>
+            <text x="248" y="148" fill="#71717A" font-size="9" font-family="Be Vietnam Pro, sans-serif">Lê Thanh Nghị</text>
+
+            <!-- HUST (North) -->
+            <g onclick="selectSchool('hust')" class="cursor-pointer" role="button" tabindex="0">
+              <rect x="104" y="76" width="124" height="68" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+              <text x="166" y="108" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">HUST</text>
+              <text x="166" y="123" text-anchor="middle" fill="#7F1D1D" font-size="9" font-family="Be Vietnam Pro, sans-serif">1 Đại Cồ Việt</text>
+            </g>
+            <!-- HUCE (Middle) -->
+            <g onclick="selectSchool('huce')" class="cursor-pointer" role="button" tabindex="0">
+              <rect x="104" y="164" width="96" height="52" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+              <text x="152" y="188" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">HUCE</text>
+              <text x="152" y="202" text-anchor="middle" fill="#0F172A" font-size="9" font-family="Be Vietnam Pro, sans-serif">55 Giải Phóng</text>
+            </g>
+            <!-- NEU (South) -->
+            <g onclick="selectSchool('neu')" class="cursor-pointer" role="button" tabindex="0">
+              <rect x="104" y="226" width="124" height="58" rx="10" fill="#EEF5F9" stroke="#005587" stroke-width="1.5"/>
+              <text x="166" y="253" text-anchor="middle" fill="#005587" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">NEU</text>
+              <text x="166" y="267" text-anchor="middle" fill="#003D62" font-size="9" font-family="Be Vietnam Pro, sans-serif">207 Giải Phóng</text>
+            </g>
+          </svg>
+          <div class="px-3.5 py-2 bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chế độ 2D nhẹ cho thiết bị không hỗ trợ 3D</span>
+          </div>
+        </div>
+
+        <!-- Lightweight Loading Placeholder -->
+        <div id="view-loading" hidden class="w-full p-6 bg-surface-container-low flex flex-col items-center justify-center gap-3 min-h-[280px]" role="status" aria-live="polite">
+          <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center animate-pulse">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">view_in_ar</span>
+          </div>
+          <p class="font-headline text-title-md text-on-surface">Đang tải mô hình 3D Bách–Kinh–Xây...</p>
+          <p class="font-body text-body-sm text-on-surface-variant text-center">Bạn vẫn có thể chọn trường từ danh sách bên dưới hoặc chuyển sang 2D dự phòng.</p>
+          <button type="button" onclick="setViewMode('2d')" class="min-h-10 px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm">
+            Chuyển sang bản đồ 2D
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Selected School Bottom Card (Above Bottom Nav) -->
+      <article id="selected-school-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-hust-border rounded-xl shadow-sm overflow-hidden">
+        <div id="school-card-bar" class="h-1.5 w-full bg-hust"></div>
+        <div class="p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 id="school-card-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Đại học Bách khoa Hà Nội</h2>
+              <p id="school-card-sub" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Đại Cồ Việt · Đã giữ nguyên các bộ lọc khác</p>
+            </div>
+            <span id="school-card-badge" class="px-3 py-1 rounded-full bg-hust-container text-on-hust-container border border-hust-border font-label text-label-sm shrink-0" data-design-text-token="label-sm">HUST</span>
+          </div>
+          <a href="../mobile-discovery/MobileDiscovery.html" id="school-card-cta" class="w-full min-h-[44px] px-5 py-2.5 rounded-full bg-hust text-on-hust font-label text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95">
+            <span data-design-text-token="label-lg">Khám phá sinh viên trường này</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Accessible University List (Alternative Navigation) -->
+      <section class="flex flex-col gap-2" aria-label="Danh sách ba trường đại học">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Danh sách trường</h2>
+        <div class="flex flex-col gap-2">
+          <button type="button" onclick="selectSchool('hust')" id="list-hust" class="w-full text-left bg-hust-container border border-hust-border rounded-md p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-hust shrink-0" aria-hidden="true"></span>
+              <div>
+                <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">HUST — Đại học Bách khoa Hà Nội</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Đại Cồ Việt · Đang chọn</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-hust" aria-hidden="true">check_circle</span>
+          </button>
+
+          <button type="button" onclick="selectSchool('huce')" id="list-huce" class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex items-center justify-between gap-3 hover:bg-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-huce shrink-0" aria-hidden="true"></span>
+              <div>
+                <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">HUCE — Trường Đại học Xây dựng Hà Nội</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">55 Giải Phóng</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-outline" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" onclick="selectSchool('neu')" id="list-neu" class="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex items-center justify-between gap-3 hover:bg-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-neu shrink-0" aria-hidden="true"></span>
+              <div>
+                <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">NEU — Đại học Kinh tế Quốc dân</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">207 Giải Phóng</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-outline" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared 4-Item Bottom Navigation (Account Theme) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-[var(--acc-border)] px-2 py-1.5 grid grid-cols-4 gap-1">
+      <a href="../mobile-discovery/MobileDiscovery.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm">Khám phá</span>
+      </a>
+      <a href="../mobile-school-map/MobileSchoolMap.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[52px] rounded-md bg-[var(--acc-container)] text-[var(--acc-primary)] font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm">Bản đồ</span>
+      </a>
+      <a href="../mobile-connections/MobileConnections.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat_bubble</span>
+        <span data-design-text-token="label-sm">Kết nối</span>
+      </a>
+      <a href="../mobile-full-profile/MobileFullProfile.html" class="flex flex-col items-center justify-center min-h-[52px] rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm gap-0.5">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm">Hồ sơ</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentZoom = 1;
+    let currentMode = '3d';
+    let reducedMotion = false;
+
+    const schools = {
+      hust: {
+        title: 'Đại học Bách khoa Hà Nội',
+        sub: '1 Đại Cồ Việt · Đã giữ nguyên các bộ lọc khác',
+        code: 'HUST',
+        bar: 'bg-hust',
+        border: 'border-hust-border',
+        badge: 'bg-hust-container text-on-hust-container border-hust-border',
+        cta: 'bg-hust text-on-hust',
+        ctaText: 'Khám phá sinh viên trường này'
+      },
+      huce: {
+        title: 'Trường Đại học Xây dựng Hà Nội',
+        sub: '55 Giải Phóng · Đã giữ nguyên các bộ lọc khác',
+        code: 'HUCE',
+        bar: 'bg-huce',
+        border: 'border-huce-border',
+        badge: 'bg-huce-container text-on-huce-container border-huce-border',
+        cta: 'bg-huce text-on-huce',
+        ctaText: 'Khám phá sinh viên trường này'
+      },
+      neu: {
+        title: 'Đại học Kinh tế Quốc dân',
+        sub: '207 Giải Phóng · Đã giữ nguyên các bộ lọc khác',
+        code: 'NEU',
+        bar: 'bg-neu',
+        border: 'border-neu-border',
+        badge: 'bg-neu-container text-on-neu-container border-neu-border',
+        cta: 'bg-neu text-on-neu',
+        ctaText: 'Khám phá sinh viên trường này'
+      },
+      all: {
+        title: 'Tất cả 3 trường Bách–Kinh–Xây',
+        sub: 'HUST · HUCE · NEU · Đã giữ nguyên các bộ lọc khác',
+        code: 'Tất cả',
+        bar: 'bg-primary',
+        border: 'border-outline-variant',
+        badge: 'bg-primary-container text-on-primary-container border-outline-variant',
+        cta: 'bg-primary text-on-primary',
+        ctaText: 'Khám phá tất cả sinh viên'
+      }
+    };
+
+    function selectSchool(key) {
+      const s = schools[key];
+      document.getElementById('school-card-title').textContent = s.title;
+      document.getElementById('school-card-sub').textContent = s.sub;
+      document.getElementById('school-card-badge').textContent = s.code;
+      document.getElementById('school-card-badge').className = 'px-3 py-1 rounded-full border font-label text-label-sm shrink-0 ' + s.badge;
+      document.getElementById('school-card-bar').className = 'h-1.5 w-full ' + s.bar;
+      document.getElementById('selected-school-card').className = 'bg-surface-container-lowest border rounded-xl shadow-sm overflow-hidden ' + s.border;
+      const cta = document.getElementById('school-card-cta');
+      cta.className = 'w-full min-h-[44px] px-5 py-2.5 rounded-full font-label text-label-lg inline-flex items-center justify-center gap-2 hover:opacity-95 ' + s.cta;
+      cta.querySelector('span:first-child').textContent = s.ctaText;
+
+      const strokes = { hust: '#B91C1C', huce: '#334155', neu: '#1D4ED8' };
+      const muted = { hust: '#FCA5A5', huce: '#94A3B8', neu: '#93C5FD' };
+      ['hust', 'huce', 'neu'].forEach(k => {
+        const pad = document.getElementById('pad-' + k);
+        if (pad) {
+          const active = k === key || key === 'all';
+          pad.setAttribute('stroke', active ? strokes[k] : muted[k]);
+          pad.setAttribute('stroke-width', active ? '2.5' : '1.5');
+        }
+      });
+    }
+
+    function zoomMap(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.85, +(currentZoom + delta).toFixed(2)));
+      document.getElementById('diorama-stage').style.transform = 'scale(' + currentZoom + ')';
+      document.getElementById('zoom-readout').textContent = Math.round(currentZoom * 100) + '%';
+    }
+
+    function resetView() {
+      currentZoom = 1;
+      document.getElementById('diorama-stage').style.transform = 'scale(1)';
+      document.getElementById('zoom-readout').textContent = '100%';
+    }
+
+    function setViewMode(mode) {
+      currentMode = mode;
+      document.getElementById('view-3d').hidden = mode !== '3d';
+      document.getElementById('view-2d').hidden = mode !== '2d';
+      document.getElementById('view-loading').hidden = mode !== 'loading';
+
+      const labels = { '3d': 'Mô hình 3D mô phỏng', '2d': 'Bản đồ 2D dự phòng', 'loading': 'Đang tải mô hình 3D' };
+      document.getElementById('map-mode-label').textContent = labels[mode];
+
+      ['3d', '2d', 'loading'].forEach(m => {
+        const btn = document.getElementById('state-' + m);
+        btn.className = m === mode
+          ? 'min-h-9 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm'
+          : 'min-h-9 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm';
+      });
+    }
+
+    function toggle2D3D() {
+      setViewMode(currentMode === '3d' ? '2d' : '3d');
+    }
+
+    function toggleReducedMotion() {
+      reducedMotion = !reducedMotion;
+      const stage = document.getElementById('diorama-stage');
+      stage.classList.toggle('transition-transform', !reducedMotion);
+      const btn = document.getElementById('state-motion');
+      btn.setAttribute('aria-pressed', reducedMotion ? 'true' : 'false');
+      btn.className = reducedMotion
+        ? 'min-h-9 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm'
+        : 'min-h-9 px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm';
+    }
+  </script>
+</body>
+</html>
